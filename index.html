@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kunju Company - Creating products for an easy life with innovation and simplicity." />
+  <meta name="keywords" content="Kunju Company, easy life products, innovative solutions, minimal design" />
+  <meta name="author" content="Kunju Company" />
+  <meta property="og:title" content="Kunju Company" />
+  <meta property="og:description" content="Products for an easy life, designed with innovation and simplicity." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kunjucompany.com" />
+  <meta property="og:image" content="https://kunjucompany.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kunju Company" />
+  <meta name="twitter:description" content="Products for an easy life, designed with innovation and simplicity." />
+  <meta name="twitter:image" content="https://kunjucompany.com/og-image.jpg" />
+  <title>Kunju Company - Products for an Easy Calm Life</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #000;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .container {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 1s ease-out forwards 3s;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .title {
+      font-size: 2rem;
+      font-weight: 600;
+      animation: textBounce 1.5s ease-in-out infinite alternate;
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      font-weight: 300;
+      margin-top: 10px;
+      opacity: 0;
+      animation: fadeIn 1.5s ease-out forwards 3.5s;
+    }
+
+    @keyframes textBounce {
+      to {
+        transform: translateY(-5px);
+      }
+    }
+
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 400;
+      transition: opacity 0.5s ease-in-out;
+      animation: japaneseBliss 3s ease-in-out;
+    }
+
+    @keyframes japaneseBliss {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.1);
+      }
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+<div class="loader">落ち着いて (Be calm)</div>
+<div class="container">
+  <div class="title">Kunj (smôl) Company</div>
+  <div class="tagline">Products for an easy (calm) life</div>
+</div>
+
+<script>
+  window.addEventListener("load", () => {
+    document.querySelector(".loader").classList.add("hidden");
+  });
+</script>
+</body>
+</html>
