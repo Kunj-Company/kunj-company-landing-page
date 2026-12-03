@@ -23,15 +23,7 @@
   --wrap: 1120px;
   --measure: 66ch;
   --shadow: 0 1px 0 rgba(27, 26, 23, .04), 0 10px 30px -18px rgba(27, 26, 23, .25);
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #141412; --paper-2: #1c1b18; --card: #1f1e1b;
-    --ink: #eeeae0; --ink-2: #c4bfb3; --ink-3: #9a9589; --line: #34322d;
-    --accent: #e8875a; --accent-ink: #f0a07a; --moss: #a9b89c; --moss-soft: #262a22; --focus: #8fb0ff;
-    --shadow: 0 1px 0 rgba(0,0,0,.3), 0 12px 30px -18px rgba(0,0,0,.6);
-  }
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
