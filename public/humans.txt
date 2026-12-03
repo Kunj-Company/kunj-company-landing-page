@@ -1,0 +1,20 @@
+/* TEAM */
+Founder, designer and developer: Abhiram N J (Twilight Abhi)
+Site: https://abhiramnj.com
+GitHub: https://github.com/twilighty-abhi
+From: Kochi, Kerala, India
+
+/* STUDIO */
+Name: Kunj Company
+Meaning: Kunj means small: small products that make your life easier and calmer.
+Founded: 2024
+Site: https://kunj.company/
+GitHub: https://github.com/Kunj-Company
+Support: https://buymeacoffee.com/abhiramnj
+
+/* SITE */
+Language: English
+Standards: HTML5, CSS3, JSON-LD, llms.txt
+Components: Astro, Fraunces, Hanken Grotesk
+Hosting: Vercel
+Principles: no ads, no tracking

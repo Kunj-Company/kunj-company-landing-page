@@ -1,0 +1,32 @@
+---
+/** A list of journal posts: date, title (link), description, reading time. */
+import type { CollectionEntry } from 'astro:content';
+import { fmtDate, iso, readingTime } from './content';
+interface Props { posts: CollectionEntry<'journal'>[]; headingLevel?: 'h2' | 'h3' }
+const { posts, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<ol class="posts">
+  {posts.map((p) => (
+    <li class="posts__item reveal">
+      <p class="posts__meta">
+        <time datetime={iso(p.data.published)}>{fmtDate(p.data.published)}</time>
+        <span aria-hidden="true"> · </span>
+        {readingTime(p.body)} min read
+      </p>
+      <H class="posts__title"><a href={`/journal/${p.id}/`}>{p.data.title}</a></H>
+      <p class="posts__desc">{p.data.description}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  .posts { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .posts__item { position: relative; padding: var(--s-5) 0; border-top: 1px solid var(--line); margin: 0; }
+  .posts__item:last-child { border-bottom: 1px solid var(--line); }
+  .posts__meta { font-size: .85rem; color: var(--ink-3); margin-bottom: var(--s-2); }
+  .posts__title { font-size: clamp(1.25rem, 2vw, 1.55rem); margin-bottom: var(--s-2); }
+  .posts__title a { color: var(--ink); text-decoration: none; }
+  .posts__title a::after { content: ''; position: absolute; inset: 0; }
+  .posts__item:hover .posts__title a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; }
+  .posts__desc { color: var(--ink-2); margin: 0; max-width: 62ch; }
+</style>

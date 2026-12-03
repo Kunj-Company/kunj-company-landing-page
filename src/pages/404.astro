@@ -1,0 +1,22 @@
+---
+import Base from '@/layouts/Base.astro';
+import { graph, webPage } from '@/lib/schema';
+
+const title = 'Page not found';
+const description = 'This page does not exist or has moved. Go back to the Kunj Company home page or browse every calm, privacy-first app the studio makes.';
+const schema = graph(webPage({ path: '/404/', title, description, updated: '2026-12-04' }));
+---
+<Base path="/404/" title={title} description={description} schema={schema} ogImage="/og/home.png" noindex>
+  <section class="nf wrap narrow">
+    <p class="kicker">Error 404</p>
+    <h1>Nothing here, and that is fine.</h1>
+    <p class="lead">The page you asked for does not exist or has moved. Take a breath, then try one of these.</p>
+    <div class="btn-row">
+      <a class="btn" href="/">Back to the start</a>
+      <a class="btn btn--ghost" href="/products/">Browse products</a>
+    </div>
+  </section>
+  <style>
+    .nf { padding-block: clamp(4rem, 12vw, 9rem); }
+  </style>
+</Base>

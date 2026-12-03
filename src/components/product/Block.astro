@@ -1,0 +1,32 @@
+---
+/**
+ * An editorial page section: heading in a narrow left column on wide screens,
+ * content on the right. Accent rule uses --pc from a parent.
+ */
+interface Props { id: string; heading: string; kicker?: string; wide?: boolean }
+const { id, heading, kicker, wide = false } = Astro.props;
+---
+<section class:list={['pblock', 'wrap', { 'pblock--wide': wide }]} id={id} aria-labelledby={`${id}-h`}>
+  <div class="pblock__head">
+    {kicker && <p class="pblock__kicker">{kicker}</p>}
+    <h2 id={`${id}-h`}>{heading}</h2>
+  </div>
+  <div class="pblock__body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .pblock { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4) var(--s-7); padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+  .pblock__kicker { font: 600 .74rem/1.2 var(--f-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--s-3); }
+  .pblock__kicker::before { content: ''; display: inline-block; width: 1.4em; height: 2px; margin-right: .6em; vertical-align: middle; background: var(--pc, var(--accent)); border-radius: 2px; }
+  .pblock h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin: 0; }
+  .pblock__body { min-width: 0; max-width: 70ch; overflow-wrap: anywhere; }
+  .pblock__body > :global(:last-child) { margin-bottom: 0; }
+  @media (min-width: 900px) {
+    .pblock { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); }
+    .pblock__head { position: sticky; top: 88px; align-self: start; }
+    .pblock--wide { grid-template-columns: 1fr; }
+    .pblock--wide .pblock__body { max-width: none; }
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import { page } from '@/data/pages';
+import { site } from '@/data/site';
+import { products } from '@/data/products';
+import { graph, webPage, breadcrumbs } from '@/lib/schema';
+
+const m = page('/privacy/');
+const trail = [{ name: 'Home', path: '/' }, { name: 'Privacy', path: '/privacy/' }];
+const answer =
+  'This website, kunj.company, collects almost nothing about you. It is a static site with no cookies, no analytics and no advertising. Our hosting provider, Vercel, processes standard server logs to deliver pages. Each Kunj Company app has its own privacy policy, on that app’s website.';
+const schema = graph(
+  webPage({ path: m.path, title: m.title, description: m.description, updated: m.updated }),
+  breadcrumbs(trail),
+);
+const withSite = products.filter((p) => p.site);
+---
+<Base path={m.path} title={m.title} description={m.description} schema={schema}>
+  <PageHead kicker="Legal" title="Privacy policy" answer={answer} trail={trail} updated={m.updated} />
+
+  <div class="narrow prose legal">
+    <p>This policy covers the website at <strong>kunj.company</strong> only. It is written in plain words on purpose. If anything is unclear, see <a href="/contact/">how to contact us</a>.</p>
+
+    <h2>Who runs this website?</h2>
+    <p>{site.name} is an independent studio run by {site.founder.name} in {site.location.locality}, {site.location.region}, {site.location.country}. It is not a registered company. In this policy, “we” and “us” mean {site.name}.</p>
+
+    <h2>Does this site use cookies?</h2>
+    <p>No. This website does not set cookies, and it does not use local storage to identify you.</p>
+
+    <h2>Does this site use analytics or tracking?</h2>
+    <p>No. There are currently no analytics, no tracking pixels, no advertising and no third-party scripts on this site. The fonts are served from this website itself, not from a font service. If we ever add privacy-friendly analytics, we will update this page first and name the service.</p>
+
+    <h2>What does the hosting provider see?</h2>
+    <p>This site is hosted on Vercel. Like any web server, Vercel processes standard request information to deliver pages and protect the service: for example your IP address, browser user agent, the page requested and the time of the request. Vercel handles this under its own <a href="https://vercel.com/legal/privacy-policy" rel="noopener">privacy policy</a>. We do not use these logs to profile visitors.</p>
+
+    <h2>What about the newsletter?</h2>
+    <p>The newsletter is not open yet, so the sign-up form does not collect anything. When it opens, it will run through an email newsletter provider. We will name that provider here before the form goes live. Your email address will be used only to send the newsletter, and every email will include a way to unsubscribe.</p>
+
+    <h2>What happens when I follow a link off this site?</h2>
+    <p>Links to other sites, such as Buy Me a Coffee, GitHub, product websites and the founder’s profiles, take you to services with their own privacy policies. We don’t control what they collect. Donations through Buy Me a Coffee are processed by Buy Me a Coffee, not by us.</p>
+
+    <h2>What do the apps collect?</h2>
+    <p>This policy does not cover the apps. Each Kunj Company app explains what it collects in its own privacy policy, on that app’s website:</p>
+    <ul>
+      {withSite.map((p) => <li><a href={p.site} rel="noopener">{p.name}</a> ({p.site?.replace(/^https:\/\//, '')})</li>)}
+    </ul>
+    <p>Apps that have not launched yet will publish their privacy policies before launch. You can read more about how the apps treat data in <a href="/journal/why-our-apps-dont-need-an-account/">why our apps don’t need an account</a>.</p>
+
+    <h2>Your choices and rights</h2>
+    <p>Because this site doesn’t collect personal information beyond the hosting logs described above, there is usually nothing for us to show, correct or delete. If you have a question about your data, please get in touch through the <a href="/contact/">contact page</a>.</p>
+
+    <h2>Children</h2>
+    <p>This website is a general-audience site. It doesn’t knowingly collect information from anyone, including children.</p>
+
+    <h2>Which law applies?</h2>
+    <p>This policy is governed by the laws of India.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, we will update this page and the “Updated” date at the top. Meaningful changes, such as adding analytics or opening the newsletter, will be described here before they take effect.</p>
+  </div>
+</Base>
+
+<style>
+  .legal { padding-bottom: var(--s-8); }
+</style>

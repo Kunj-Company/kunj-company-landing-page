@@ -1,0 +1,58 @@
+---
+/**
+ * Accessible comparison table in a horizontally scrollable region.
+ * columns[0] is the header for the row-label column (may be empty).
+ * Cells may contain a { text, href } object for linked values.
+ */
+type Cell = string | { text: string; href: string };
+interface Props {
+  caption: string;
+  columns: string[];
+  rows: { label: string | Cell; values: Cell[] }[];
+  /** Index (in values) of a column to highlight, e.g. the Kunj Company product. */
+  highlight?: number;
+  note?: string;
+}
+const { caption, columns, rows, highlight, note } = Astro.props;
+const text = (c: Cell) => (typeof c === 'string' ? c : c.text);
+---
+<div class="ctable" role="region" aria-label={caption} tabindex="0">
+  <table style={`min-width:${Math.max(columns.length * 150, 420)}px`}>
+    <caption class="visually-hidden">{caption}</caption>
+    <thead>
+      <tr>
+        {columns.map((c, i) => (
+          <th scope="col" class:list={{ 'is-hl': highlight !== undefined && i === highlight + 1 }}>
+            {c || <span class="visually-hidden">Feature</span>}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{typeof r.label === 'string' ? r.label : <a href={r.label.href}>{r.label.text}</a>}</th>
+          {r.values.map((v, i) => (
+            <td class:list={{ 'is-hl': i === highlight }}>{typeof v === 'string' ? v : <a href={v.href}>{text(v)}</a>}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+{note && <p class="ctable__note">{note}</p>}
+
+<style>
+  .ctable { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-3); background: var(--card); box-shadow: var(--shadow); }
+  .ctable:focus-visible { outline-offset: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child > * { border-bottom: 0; }
+  thead th { font: 600 .78rem/1.3 var(--f-text); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); background: var(--paper-2); white-space: nowrap; }
+  thead th.is-hl { color: var(--ink); }
+  tbody th { font-weight: 600; color: var(--ink); width: 18%; min-width: 9rem; }
+  td { color: var(--ink-2); }
+  td.is-hl, thead th.is-hl { background: color-mix(in srgb, var(--pc, var(--accent)) 7%, transparent); }
+  thead th.is-hl { box-shadow: inset 0 3px 0 var(--pc, var(--accent)); }
+  .ctable__note { font-size: .88rem; color: var(--ink-3); margin-top: var(--s-3); max-width: var(--measure); }
+</style>

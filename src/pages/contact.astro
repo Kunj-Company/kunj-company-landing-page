@@ -1,0 +1,81 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Faq from '@/components/Faq.astro';
+import { page } from '@/data/pages';
+import { site } from '@/data/site';
+import { github } from '@/components/studio/content';
+import { graph, webPage, breadcrumbs, faqPage } from '@/lib/schema';
+import type { QA } from '@/data/products';
+
+const m = page('/contact/');
+const trail = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }];
+const answer = `Kunj Company is one person, so every message reaches ${site.founder.name} directly. For bugs and feature requests, open an issue on the app’s GitHub repository so others can follow the fix. A public email address for support, press and ideas is coming soon.`;
+
+const socials = [
+  { label: 'Instagram', href: site.social.instagram },
+  { label: 'X (Twitter)', href: site.social.x },
+].filter((s) => s.href);
+
+const faqs: QA[] = [
+  { q: 'Where do I report a bug?', a: 'On the app’s GitHub repository, as an issue. That way the fix is public and anyone with the same problem can follow it.' },
+  { q: 'Can I request a feature?', a: 'Yes. Open an issue on the app’s GitHub repository and describe what you’d like and why.' },
+  { q: 'Is there an email address?', a: site.email ? `Yes: ${site.email}.` : 'Not yet. A public email address is coming soon and will be listed on this page.' },
+  { q: 'Is there phone support?', a: 'No. Kunj Company is one person, so written messages work best.' },
+  { q: 'I’m writing a story. Where do I start?', a: 'The press kit has the description, key facts, a founder bio and logo files.' },
+];
+
+const schema = graph(
+  webPage({ path: m.path, title: m.title, description: m.description, updated: m.updated, type: 'ContactPage' }),
+  breadcrumbs(trail),
+  faqPage(faqs, m.path),
+);
+---
+<Base path={m.path} title={m.title} description={m.description} schema={schema}>
+  <PageHead kicker="Contact" title="Contact Kunj Company" answer={answer} trail={trail} updated={m.updated} />
+
+  <div class="wrap contact">
+    <div class="routes">
+      <section class="card" aria-labelledby="bugs-h">
+        <h2 id="bugs-h">How do I report a bug or request a feature?</h2>
+        <p class="muted">Open an issue on the app’s GitHub repository:</p>
+        <ul class="issues">
+          {github.issues.map((r) => <li><a href={r.href}>{r.name} issues on GitHub</a></li>)}
+        </ul>
+        <p class="faint small">Please include your device, Android version and the app version if you can.</p>
+      </section>
+
+      <section class="card" aria-labelledby="general-h">
+        <h2 id="general-h">How do I reach the studio for anything else?</h2>
+        {site.email
+          ? <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> for support, press, ideas or partnerships.</p>
+          : <p>A public email address for support, press, ideas and partnerships is coming soon. Until then, the <a href={github.org}>Kunj Company GitHub organisation</a> is the best place to reach the studio.</p>}
+        <p>You can also find the founder, {site.founder.name}, on his <a href={site.founder.url} rel="noopener">personal website</a>.</p>
+        {socials.length > 0 && <p>Elsewhere: {socials.map((s, i) => <>{i > 0 && ' · '}<a href={s.href} rel="me noopener">{s.label}</a></>)}</p>}
+      </section>
+
+      <section class="card" aria-labelledby="press-h">
+        <h2 id="press-h">Writing about Kunj Company?</h2>
+        <p>The <a href="/press/">press kit</a> has the one-line description, key facts, a founder bio and logo files. Everything there is free to use in coverage.</p>
+      </section>
+
+      <section class="card" aria-labelledby="yuyu-h">
+        <h2 id="yuyu-h">Need help with an event on Yuyu?</h2>
+        <p>The Yuyu web platform is hosted on IdliStack (Tech4Good Community). For the web platform, start at <a href="https://yuyu.idliapps.com" rel="noopener">yuyu.idliapps.com</a>. For the Android app, use the GitHub issues above.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="narrow section">
+    <Faq items={faqs} heading="Contact questions" />
+    <p class="faint small">Looking for quick answers? Try the <a href="/faq/">studio FAQ</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--s-5); }
+  .routes h2 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+  .routes p:last-child { margin-bottom: 0; }
+  .issues { list-style: none; padding: 0; }
+  .issues a { font-weight: 600; }
+</style>

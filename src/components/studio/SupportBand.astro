@@ -1,0 +1,35 @@
+---
+/** Calm closing band: Buy Me a Coffee + newsletter. */
+import { site } from '@/data/site';
+import Newsletter from './Newsletter.astro';
+interface Props { id?: string; heading?: string }
+const { id = 'support-band', heading = 'Want to help the studio keep going?' } = Astro.props;
+---
+<section class="band" aria-labelledby={`${id}-h`}>
+  <div class="wrap band__in">
+    <div>
+      <p class="kicker">Support</p>
+      <h2 id={`${id}-h`}>{heading}</h2>
+      <p class="muted">
+        There are no ads and no data to sell, so the studio runs on people who find the apps useful.
+        A coffee helps. So does a note to a friend.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--accent" href={site.donate.url} rel="noopener">Buy the studio a coffee</a>
+        <a class="btn btn--ghost" href="/support/">Other ways to help</a>
+      </div>
+    </div>
+    <div class="band__nl">
+      <h3>Hear when new apps launch</h3>
+      <Newsletter id={`${id}-nl`} />
+    </div>
+  </div>
+</section>
+<style>
+  .band { background: var(--paper-2); border-block: 1px solid var(--line); padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .band__in { display: grid; gap: var(--s-7); grid-template-columns: 1.2fr 1fr; align-items: end; }
+  .band h2 { max-width: 18ch; }
+  .band p.muted { max-width: 48ch; }
+  .band__nl h3 { font-size: 1.25rem; }
+  @media (max-width: 820px) { .band__in { grid-template-columns: 1fr; gap: var(--s-6); } }
+</style>

@@ -1,0 +1,65 @@
+---
+/**
+ * A soft, generative-looking field of pebbles and seeds, echoing the logo.
+ * Positions come from a seeded random generator at build time, so the
+ * output is stable between builds. Pure SVG + CSS, decorative only.
+ */
+interface Props { seed?: number; count?: number; class?: string }
+const { seed = 7, count = 34, class: cls = '' } = Astro.props;
+
+let s = seed >>> 0;
+const rnd = () => {
+  s = (s * 1664525 + 1013904223) >>> 0;
+  return s / 4294967296;
+};
+
+type Dot = { x: number; y: number; r: number; tone: 'ink' | 'paper' | 'accent' | 'moss'; layer: 0 | 1 | 2 };
+const dots: Dot[] = [];
+// A loose spiral, like stones settling around a centre.
+for (let i = 0; i < count; i++) {
+  const t = i / count;
+  const angle = i * 2.399963 + rnd() * 0.5; // golden angle, nudged
+  const radius = 26 + Math.sqrt(t) * 158 + rnd() * 10;
+  const r = 3 + (1 - t) * 15 * (0.55 + rnd() * 0.6);
+  const roll = rnd();
+  const tone: Dot['tone'] = roll < 0.1 ? 'accent' : roll < 0.28 ? 'moss' : roll < 0.4 ? 'paper' : 'ink';
+  dots.push({ x: 200 + Math.cos(angle) * radius, y: 200 + Math.sin(angle) * radius, r, tone, layer: (i % 3) as 0 | 1 | 2 });
+}
+const layers = [0, 1, 2].map((l) => dots.filter((d) => d.layer === l));
+---
+<div class={`pebbles ${cls}`} aria-hidden="true">
+  <svg viewBox="0 0 400 400" role="presentation" focusable="false">
+    <circle class="pebbles__halo" cx="200" cy="200" r="190" />
+    <g class="pebbles__core">
+      <rect x="150" y="150" width="100" height="100" rx="32" class="t-ink" />
+      <circle cx="190" cy="210" r="22" class="t-paper" />
+      <circle cx="222" cy="182" r="10" class="t-accent" />
+    </g>
+    {layers.map((group, i) => (
+      <g class={`pebbles__layer pebbles__layer--${i}`}>
+        {group.map((d) => <circle cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r={d.r.toFixed(1)} class={`t-${d.tone}`} />)}
+      </g>
+    ))}
+  </svg>
+</div>
+<style>
+  .pebbles { width: 100%; max-width: 440px; aspect-ratio: 1; margin-inline: auto; }
+  .pebbles svg { width: 100%; height: 100%; overflow: visible; }
+  .pebbles__halo { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 7; }
+  .t-ink { fill: var(--ink); opacity: .82; }
+  .t-paper { fill: var(--paper); stroke: var(--ink-3); stroke-width: 1.2; }
+  .t-accent { fill: var(--accent); }
+  .t-moss { fill: var(--moss); opacity: .7; }
+  .pebbles__layer { transform-origin: 200px 200px; transform-box: view-box; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pebbles__layer--0 { animation: drift 38s ease-in-out infinite alternate; }
+    .pebbles__layer--1 { animation: drift 52s ease-in-out -12s infinite alternate-reverse; }
+    .pebbles__layer--2 { animation: bob 9s ease-in-out infinite alternate; }
+    .pebbles__core { animation: breathe 7s ease-in-out infinite; transform-origin: 200px 200px; transform-box: view-box; }
+    .pebbles__halo { animation: turn 120s linear infinite; transform-origin: 200px 200px; transform-box: view-box; }
+  }
+  @keyframes drift { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+  @keyframes bob { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
+  @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+  @keyframes turn { to { transform: rotate(360deg); } }
+</style>

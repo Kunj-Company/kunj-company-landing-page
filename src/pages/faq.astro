@@ -1,0 +1,47 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Faq from '@/components/Faq.astro';
+import { page } from '@/data/pages';
+import { faqGroups, allFaqs } from '@/components/studio/content';
+import { graph, webPage, breadcrumbs, faqPage } from '@/lib/schema';
+
+const m = page('/faq/');
+const trail = [{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq/' }];
+const answer =
+  'Kunj Company is a one-person indie product studio in Kochi, India, run by Abhiram N J. Its apps have no ads, sell no data and keep your data on your device by default. Below are short, plain answers about the studio, the apps, privacy, and how to support or reach the studio.';
+const schema = graph(
+  webPage({ path: m.path, title: m.title, description: m.description, updated: m.updated }),
+  breadcrumbs(trail),
+  faqPage(allFaqs, m.path),
+);
+---
+<Base path={m.path} title={m.title} description={m.description} schema={schema}>
+  <PageHead kicker="FAQ" title="Kunj Company FAQ" answer={answer} trail={trail} updated={m.updated}>
+    <nav class="toc" aria-label="On this page">
+      <ul>{faqGroups.map((g) => <li><a href={`#${g.id}`}>{g.heading}</a></li>)}</ul>
+    </nav>
+  </PageHead>
+
+  <div class="narrow faq-groups">
+    {faqGroups.map((g) => <Faq items={g.items} heading={g.heading} id={g.id} />)}
+
+    <section class="more" aria-labelledby="more-h">
+      <h2 id="more-h">Didn’t find your answer?</h2>
+      <p>
+        Read <a href="/about/">about the studio and its founder</a>, the <a href="/manifesto/">rules every app follows</a>,
+        or <a href="/products/">every product in one place</a>. For anything else, see <a href="/contact/">how to contact Kunj Company</a>.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .toc ul { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .toc li { margin: 0; }
+  .toc a { display: inline-block; padding: .4em .9em; border: 1px solid var(--line); border-radius: var(--r-pill); text-decoration: none; color: var(--ink-2); font-size: .92rem; }
+  .toc a:hover { color: var(--ink); border-color: var(--ink); }
+  .faq-groups { padding-bottom: var(--s-8); }
+  .faq-groups :global(.faq) { margin-bottom: var(--s-7); scroll-margin-top: 90px; }
+  .more { margin-top: var(--s-7); }
+</style>

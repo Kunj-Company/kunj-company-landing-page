@@ -1,0 +1,43 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import PostList from '@/components/studio/PostList.astro';
+import Newsletter from '@/components/studio/Newsletter.astro';
+import { page } from '@/data/pages';
+import { getPosts } from '@/lib/routes';
+import { graph, webPage, breadcrumbs, itemList } from '@/lib/schema';
+
+const m = page('/journal/');
+const posts = await getPosts();
+const trail = [{ name: 'Home', path: '/' }, { name: 'Journal', path: '/journal/' }];
+const answer =
+  'The journal is where Kunj Company writes down what changed and why. You will find release notes for Cycler, LMusic and Yuyu, progress on Dotweek, finCrow and Quizzed, and short notes on building private, offline-first software as a one-person studio. The newest posts come first.';
+const schema = graph(
+  webPage({ path: m.path, title: m.title, description: m.description, updated: m.updated, type: 'CollectionPage' }),
+  breadcrumbs(trail),
+  itemList('Kunj Company journal', posts.map((p) => ({ name: p.data.title, path: `/journal/${p.id}/` }))),
+);
+---
+<Base path={m.path} title={m.title} description={m.description} schema={schema}>
+  <PageHead kicker="Notes from the studio" title="Journal" answer={answer} trail={trail} updated={m.updated}>
+    <p class="feed"><a href="/rss.xml">Follow the journal by RSS</a></p>
+  </PageHead>
+
+  <div class="narrow journal">
+    <h2 class="visually-hidden">All posts</h2>
+    {posts.length ? <PostList posts={posts} /> : <p class="muted">The first posts are on their way.</p>}
+
+    <section class="journal__nl card" aria-labelledby="journal-nl-h">
+      <h2 id="journal-nl-h">Get new posts by email</h2>
+      <p class="muted">A short note when something launches or changes. Nothing more.</p>
+      <Newsletter id="journal-nl" />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .feed { font-size: .92rem; margin: var(--s-3) 0 0; }
+  .journal { padding-bottom: var(--s-8); }
+  .journal__nl { margin-top: var(--s-8); }
+  .journal__nl h2 { font-size: 1.5rem; }
+</style>

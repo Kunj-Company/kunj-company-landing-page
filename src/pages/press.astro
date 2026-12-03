@@ -1,0 +1,125 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Facts from '@/components/Facts.astro';
+import Faq from '@/components/Faq.astro';
+import { page } from '@/data/pages';
+import { site } from '@/data/site';
+import { products, live, upcoming, statusLabel } from '@/data/products';
+import { canonical } from '@/components/studio/content';
+import { graph, webPage, breadcrumbs, faqPage } from '@/lib/schema';
+import type { QA } from '@/data/products';
+
+const m = page('/press/');
+const trail = [{ name: 'Home', path: '/' }, { name: 'Press kit', path: '/press/' }];
+const answer = `Writing about Kunj Company? This page has the one-line description, a longer boilerplate, key facts, a short bio of founder ${site.founder.name}, a summary of each product and the current logo files. Everything here is free to use in coverage, and no permission is needed.`;
+
+const short = 'One-person indie studio in Kochi, India. Small, privacy-first apps for a calmer life. No ads, no accounts.';
+
+const facts = [
+  { label: 'Name', value: `${site.name} (always written in full)` },
+  { label: 'Tagline', value: site.tagline },
+  { label: 'Type', value: 'Independent product studio, not a registered company' },
+  { label: 'Founder', value: site.founder.name, href: '/about/#founder' },
+  { label: 'Based in', value: `${site.location.locality}, ${site.location.region}, ${site.location.country}` },
+  { label: 'Founded', value: String(site.foundingYear) },
+  { label: 'Team', value: 'One person' },
+  { label: 'Live products', value: live.map((p) => p.name).join(', ') },
+  { label: 'Coming soon', value: upcoming.map((p) => p.name).join(', ') },
+  { label: 'Business model', value: 'Fair prices set per product, plus optional donations. No ads, no data sales.' },
+  { label: 'Open source', value: 'Cycler and LMusic (MIT); the Yuyu Android app is public on GitHub' },
+  { label: 'Website', value: 'kunj.company', href: '/' },
+  { label: 'GitHub', value: 'github.com/Kunj-Company', href: site.social.github },
+];
+
+const credit: Record<string, string> = {
+  lmusic: 'LMusic is built on PixelPlayer, an open-source music player (MIT licence).',
+  yuyu: 'Built by Abhiram N J. The web platform is hosted on IdliStack (Tech4Good Community); the mobile apps are published by Kunj Company.',
+};
+
+const faqs: QA[] = [
+  { q: 'How should I describe Kunj Company?', a: `Please use the one-line description: “${canonical}”` },
+  { q: 'Can I use the logo and screenshots?', a: 'Yes, in coverage of Kunj Company and its products. Please don’t alter the logo or use it to suggest an endorsement.' },
+  { q: 'Who do I contact for press?', a: 'A press email address is coming soon. Until then, the contact page lists the ways to reach the founder directly.' },
+];
+
+const schema = graph(
+  webPage({ path: m.path, title: m.title, description: m.description, updated: m.updated }),
+  breadcrumbs(trail),
+  faqPage(faqs, m.path),
+);
+---
+<Base path={m.path} title={m.title} description={m.description} schema={schema}>
+  <PageHead kicker="Press" title="Press kit" answer={answer} trail={trail} updated={m.updated} />
+
+  <div class="narrow press">
+    <section aria-labelledby="boiler-h">
+      <h2 id="boiler-h">How should I describe Kunj Company?</h2>
+      <h3>One line</h3>
+      <blockquote class="copy"><p>{canonical}</p></blockquote>
+      <h3>Short bio (under 160 characters)</h3>
+      <blockquote class="copy"><p>{short}</p></blockquote>
+      <h3>Longer boilerplate</h3>
+      <blockquote class="copy">
+        <p>{site.name} is an independent product studio founded in {site.foundingYear} by {site.founder.name} in {site.location.locality}, {site.location.region}, {site.location.country}. The studio makes small, calm software: apps with no ads, no data sales and, in most cases, no account to create. Data stays on the user’s device by default, much of the code is open source, and each product is priced to stay inexpensive compared to the industry.</p>
+        <p>Live products include Cycler, a private cycling app for Android; LMusic, an offline-first music player for Android and Wear OS; and Yuyu, a self-hostable platform for free community events. Dotweek, finCrow and Quizzed are in development. {site.legal}</p>
+      </blockquote>
+    </section>
+
+    <section aria-labelledby="facts-h">
+      <h2 id="facts-h">Key facts</h2>
+      <Facts rows={facts} caption="Kunj Company key facts" />
+    </section>
+
+    <section aria-labelledby="bio-h">
+      <h2 id="bio-h">Who is the founder?</h2>
+      <p>{site.founder.name} ({site.founder.alias}) is the founder, designer and developer of Kunj Company. He lives in {site.location.locality}, {site.location.region}, and designs, builds and supports every Kunj Company product himself. He started the studio in {site.foundingYear} to make software that is humane, private by default and inexpensive.</p>
+      <p>Profiles: {site.founder.sameAs.map((u, i) => <>{i > 0 && ' · '}<a href={u} rel="noopener">{u.replace(/^https:\/\/(www\.)?/, '')}</a></>)}. A founder photo is not available yet.</p>
+    </section>
+
+    <section aria-labelledby="products-h">
+      <h2 id="products-h">What products does Kunj Company make?</h2>
+      <ul class="plist">
+        {products.map((p) => (
+          <li style={`--pc:${p.color}`}>
+            <h3><a href={`/products/${p.slug}/`}>{p.name}</a> <span class="pill">{statusLabel[p.status]}</span></h3>
+            <p>{p.answer}</p>
+            <p class="faint small">{p.platforms.join(' · ')}{p.licence ? ` · ${p.licence} licence` : ''}{p.site ? <> · <a href={p.site} rel="noopener">{p.site.replace(/^https:\/\//, '')}</a></> : ''}</p>
+            {credit[p.slug] && <p class="faint small">{credit[p.slug]}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="logo-h">
+      <h2 id="logo-h">Where can I get the logo?</h2>
+      <p>The current mark is a placeholder: a rounded square with a small pebble and an orange seed. A final logo is being designed, and this page will be updated when it is ready.</p>
+      <ul>
+        <li><a href="/favicon.svg">Logo mark, SVG</a></li>
+        <li><a href="/icon-512.png">Logo mark, PNG (512 × 512)</a></li>
+      </ul>
+      <p>Please write the name in full as “Kunj Company”, don’t alter the mark, and don’t use it in a way that suggests an endorsement. Product screenshots are on each product’s page and website.</p>
+    </section>
+
+    <section aria-labelledby="contact-h">
+      <h2 id="contact-h">How do I contact the studio for a story?</h2>
+      <p>A press email address is coming soon. Until then, the <a href="/contact/">contact page</a> lists the ways to reach {site.founder.name} directly. For background, read <a href="/about/">about Kunj Company</a> and <a href="/manifesto/">the principles behind the apps</a>.</p>
+    </section>
+  </div>
+
+  <div class="narrow section">
+    <Faq items={faqs} heading="Press questions" />
+  </div>
+</Base>
+
+<style>
+  .press section { margin-bottom: var(--s-8); }
+  .press h3 { font-size: 1.1rem; margin-top: var(--s-5); }
+  .copy { margin: 0 0 var(--s-4); padding: var(--s-5); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-2); }
+  .copy p:last-child { margin: 0; }
+  .plist { list-style: none; padding: 0; margin: 0; }
+  .plist li { border-top: 1px solid var(--line); padding: var(--s-5) 0; margin: 0; border-left: 3px solid var(--pc); padding-left: var(--s-4); }
+  .plist h3 { margin-top: 0; display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; font-size: 1.35rem; }
+  .plist h3 a { color: var(--ink); }
+  .plist p { margin-bottom: var(--s-2); }
+</style>

@@ -1,0 +1,125 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import ProductCard from '@/components/ProductCard.astro';
+import Faq from '@/components/Faq.astro';
+import CompareTable from '@/components/product/CompareTable.astro';
+import { page } from '@/data/pages';
+import { products, live, upcoming, statusLabel } from '@/data/products';
+import { comparisons } from '@/data/comparisons';
+import { graph, webPage, itemList, breadcrumbs, faqPage } from '@/lib/schema';
+
+const path = '/products/';
+const m = page(path);
+const trail = [
+  { name: 'Home', path: '/' },
+  { name: 'Products', path },
+];
+const answer =
+  'Kunj Company makes six small products. Cycler (cycling), LMusic (offline music) and Yuyu (free community events) are live and free. Dotweek (weekly planning), finCrow (offline money tracking) and Quizzed (live quizzes) are coming soon. None of them shows ads, and every product page lists exactly what data leaves your device.';
+
+const rows = products.map((p) => ({
+  label: { text: p.name, href: `/products/${p.slug}/` },
+  values: [
+    p.category,
+    p.shortPlatforms ?? p.platforms.join(', '),
+    statusLabel[p.status],
+    p.openSource ? `Yes (${p.licence})` : 'No',
+    p.account ?? '',
+    p.dataLives ?? '',
+  ],
+}));
+
+const faqs = [
+  { q: 'Which Kunj Company apps are available now?', a: 'Cycler, a private cycling app for Android; LMusic, an offline-first music player for Android and Wear OS; and Yuyu, a free platform for community events on the web, Android and iOS.' },
+  { q: 'Are Kunj Company apps on iPhone?', a: 'Cycler and LMusic are Android-only for now (LMusic also runs on Wear OS). Yuyu works in any browser and has Android and iOS apps. Dotweek’s web app will also work on iPhone from the home screen.' },
+  { q: 'Are the apps free?', a: 'Cycler, LMusic and Yuyu are free. Pricing for Dotweek, finCrow and Quizzed will be announced when each one launches.' },
+  { q: 'Are they open source?', a: 'Cycler and LMusic are open source under the MIT licence, and each product page links to its code. Yuyu’s code is public but has no licence yet, so it is not open source. The upcoming apps are not open source at present.' },
+  { q: 'Do I need an account?', a: 'Not for Cycler, LMusic or finCrow. Yuyu guests and Quizzed players do not need one either. Dotweek is the exception: it syncs between devices, so it uses an account.' },
+  { q: 'What is coming next, and when?', a: 'Dotweek, finCrow and Quizzed. No launch dates have been announced.' },
+  { q: 'How do I hear about launches?', a: 'Join the newsletter on the support page, or follow the Kunj Company journal for release notes.' },
+];
+
+const schema = graph(
+  webPage({ path, title: m.title, description: m.description, updated: m.updated, type: 'CollectionPage' }),
+  itemList('Apps by Kunj Company', products.map((p) => ({ name: p.name, path: `/products/${p.slug}/` }))),
+  breadcrumbs(trail),
+  faqPage(faqs, path),
+);
+---
+<Base path={path} title={m.title} description={m.description} schema={schema} updated={m.updated}>
+  <div class="pidx">
+    <PageHead trail={trail} kicker="Products" title="Apps by Kunj Company" answer={answer} updated={m.updated} />
+
+    <section class="wrap pidx__sec" aria-labelledby="live-h">
+      <div class="pidx__head">
+        <h2 id="live-h">Available now</h2>
+        <p class="muted">Free to use today, with no ads.</p>
+      </div>
+      <div class="grid grid--3">
+        {live.map((p) => <ProductCard product={p} />)}
+      </div>
+    </section>
+
+    <section class="wrap pidx__sec" aria-labelledby="soon-h">
+      <div class="pidx__head">
+        <h2 id="soon-h">Coming soon</h2>
+        <p class="muted">In development. No dates yet; pricing will be announced at launch. <a href="/support/">Hear about launches</a>.</p>
+      </div>
+      <div class="grid grid--3 pidx__soon">
+        {upcoming.map((p) => <ProductCard product={p} />)}
+      </div>
+    </section>
+
+    <section class="wrap pidx__sec" aria-labelledby="table-h">
+      <div class="pidx__head">
+        <h2 id="table-h">Every product, side by side</h2>
+        <p class="muted">Where each app runs, whether it needs an account, and where your data lives.</p>
+      </div>
+      <CompareTable
+        caption="All Kunj Company products compared"
+        columns={['Product', 'Category', 'Platforms', 'Status', 'Open source', 'Account needed', 'Where data lives']}
+        rows={rows}
+      />
+    </section>
+
+    {comparisons.length > 0 && (
+      <section class="wrap pidx__sec" aria-labelledby="cmp-h">
+        <div class="pidx__head">
+          <h2 id="cmp-h">Honest comparisons</h2>
+          <p class="muted">How the apps stack up against well-known alternatives, with sources, and when the other app is the better choice.</p>
+        </div>
+        <ul class="pidx__cmp" role="list">
+          {comparisons.map((c) => {
+            const p = products.find((x) => x.slug === c.product);
+            return (
+              <li style={p ? `--pc:${p.color}` : undefined}>
+                <a href={`/products/${c.product}/${c.slug}/`}>{c.label ?? c.title}</a>
+                <span class="faint">{p?.name}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
+    <div class="wrap">
+      <Faq items={faqs} heading="Questions about the apps" />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .pidx__sec { padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .pidx__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-5); margin-bottom: var(--s-5); padding-bottom: var(--s-4); border-bottom: 1px solid var(--line); }
+  .pidx__head h2 { margin: 0; font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
+  .pidx__head p { margin: 0; max-width: 52ch; }
+  .pidx__soon :global(.pcard) { background: transparent; box-shadow: none; border-style: dashed; }
+  .pidx__cmp { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .pidx__cmp li { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); padding: var(--s-4) var(--s-5); border: 1px solid var(--line); border-left: 3px solid var(--pc, var(--accent)); border-radius: var(--r-2); background: var(--card); }
+  .pidx__cmp a { font: 520 1.15rem/1.3 var(--f-display); color: var(--ink); text-decoration: none; }
+  .pidx__cmp a:hover { text-decoration: underline; }
+  .pidx__cmp a::after { content: ' →'; color: var(--ink-3); }
+  .pidx__cmp .faint { font-size: .85rem; white-space: nowrap; }
+  .pidx :global(.faq) { padding-block: clamp(2rem, 5vw, 3.5rem); }
+</style>

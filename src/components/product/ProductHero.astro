@@ -1,0 +1,94 @@
+---
+/**
+ * Product page hero: PageHead (crumbs, kicker, H1, answer, updated) plus a large icon,
+ * the status pill and calls to action. Accent comes from --pc on a parent element.
+ */
+import PageHead from '@/components/PageHead.astro';
+import { statusLabel, type Product } from '@/data/products';
+
+interface Props {
+  product: Product;
+  trail: { name: string; path: string }[];
+  title: string;
+  answer: string;
+  updated: string;
+  kicker?: string;
+  /** Hide CTAs (e.g. on comparison pages). */
+  compact?: boolean;
+}
+const { product: p, trail, title, answer, updated, kicker = p.category, compact = false } = Astro.props;
+const upcoming = p.status === 'upcoming';
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+---
+<div class:list={['phero', { 'phero--compact': compact }]}>
+  <PageHead trail={trail} kicker={kicker} title={title} answer={answer} updated={updated}>
+    <div class="phero__art" aria-hidden={p.icon ? undefined : 'true'}>
+      <span class="phero__ring phero__ring--1"></span>
+      <span class="phero__ring phero__ring--2"></span>
+      {p.icon
+        ? <img class="phero__icon" src={p.icon} alt={p.iconAlt ?? `${p.name} icon`} width="160" height="160" decoding="async" fetchpriority="high" />
+        : <span class="phero__icon phero__icon--blank">{p.name.charAt(0)}</span>}
+    </div>
+    <p class="phero__meta">
+      <span class:list={['pill', { 'pill--live': p.status === 'live' }]}>{statusLabel[p.status]}</span>
+      <span class="phero__plat">{p.platforms.join(' · ')}</span>
+    </p>
+    {!compact && (
+      <div class="btn-row phero__cta">
+        {upcoming ? (
+          <>
+            <a class="btn" href="/support/">Hear when {p.name} launches</a>
+            <a class="btn btn--ghost" href="/products/">See what is live now</a>
+          </>
+        ) : (
+          <>
+            {p.cta && <a class="btn" href={p.cta.href} rel={isExternal(p.cta.href) ? 'noopener' : undefined}>{p.cta.label} <span aria-hidden="true">→</span></a>}
+            {p.cta2 && <a class="btn btn--ghost" href={p.cta2.href} rel={isExternal(p.cta2.href) ? 'noopener' : undefined}>{p.cta2.label}</a>}
+          </>
+        )}
+      </div>
+    )}
+  </PageHead>
+</div>
+
+<style>
+  .phero {
+    position: relative;
+    background:
+      radial-gradient(60rem 28rem at 85% 10%, color-mix(in srgb, var(--pc) 11%, transparent), transparent 70%),
+      linear-gradient(to bottom, transparent 70%, var(--paper));
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    overflow: hidden;
+  }
+  .phero :global(.page-head) { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--s-8); align-items: start; }
+  .phero :global(.page-head > *) { grid-column: 1; min-width: 0; }
+  .phero :global(.answer) { overflow-wrap: break-word; }
+  .phero :global(.crumbs) { order: -2; }
+  .phero :global(h1) { font-size: clamp(2.2rem, 5vw, 3.9rem); max-width: 18ch; }
+  .phero :global(.kicker::before) { background: var(--pc); }
+  .phero--compact :global(h1) { font-size: clamp(2rem, 4.4vw, 3.3rem); max-width: 22ch; }
+
+  .phero__art { order: -1; position: relative; width: 112px; height: 112px; margin: 0 0 var(--s-5); display: grid; place-items: center; }
+  .phero__icon { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 26%; box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 24px 48px -24px color-mix(in srgb, var(--pc) 70%, #000); }
+  .phero__icon--blank { display: grid; place-items: center; background: var(--pc); color: #fff; font: 500 3rem/1 var(--f-display); }
+  .phero__ring { position: absolute; inset: -18%; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--pc) 28%, transparent); }
+  .phero__ring--2 { inset: -42%; border-color: color-mix(in srgb, var(--pc) 14%, transparent); }
+
+  .phero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin: var(--s-2) 0 0; }
+  .phero__plat { font-size: .9rem; color: var(--ink-3); }
+  .phero__cta { margin-top: var(--s-5); }
+
+  @media (min-width: 860px) {
+    .phero :global(.page-head) { grid-template-columns: minmax(0, 1fr) auto; }
+    .phero__art { order: 0; grid-column: 2 !important; grid-row: 1 / span 9; align-self: center; width: 176px; height: 176px; margin: 0 var(--s-6) 0 0; }
+    .phero--compact .phero__art { width: 128px; height: 128px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .phero__icon { animation: phero-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+    .phero__ring { animation: phero-breathe 7s ease-in-out infinite; }
+    .phero__ring--2 { animation-delay: -3.5s; }
+    @keyframes phero-in { from { transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes phero-breathe { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.04); opacity: .6; } }
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Faq from '@/components/Faq.astro';
+import Newsletter from '@/components/studio/Newsletter.astro';
+import Pebbles from '@/components/studio/Pebbles.astro';
+import { page } from '@/data/pages';
+import { site } from '@/data/site';
+import { github } from '@/components/studio/content';
+import { graph, webPage, breadcrumbs, faqPage } from '@/lib/schema';
+import type { QA } from '@/data/products';
+
+const m = page('/support/');
+const trail = [{ name: 'Home', path: '/' }, { name: 'Support us', path: '/support/' }];
+const answer =
+  'Kunj Company apps have no ads and sell no data, so the studio is kept going by people who find them useful. If Cycler, LMusic or Yuyu helps you, you can buy the studio a coffee on Buy Me a Coffee. You can also join the newsletter to hear when Dotweek, finCrow and Quizzed launch.';
+
+const faqs: QA[] = [
+  { q: 'Is donating required?', a: 'No. The apps work the same whether or not you donate. A coffee is a thank-you, not a fee.' },
+  { q: 'Where does the money go?', a: 'Toward building and running the apps, and the time it takes to keep improving them.' },
+  { q: 'How often will the newsletter arrive?', a: 'Rarely. Only when something launches or changes enough to be worth your time.' },
+  { q: 'Can I contribute code?', a: 'Yes. Cycler, LMusic and the Yuyu Android app are on GitHub. Issues and pull requests are welcome.' },
+];
+
+const schema = graph(
+  webPage({ path: m.path, title: m.title, description: m.description, updated: m.updated }),
+  breadcrumbs(trail),
+  faqPage(faqs, m.path),
+);
+---
+<Base path={m.path} title={m.title} description={m.description} schema={schema}>
+  <PageHead kicker="Support us" title="Support the studio" answer={answer} trail={trail} updated={m.updated} />
+
+  <div class="wrap support">
+    <section class="coffee card" aria-labelledby="coffee-h">
+      <div>
+        <h2 id="coffee-h">Buy the studio a coffee</h2>
+        <p class="muted">A small, one-off thank-you through {site.donate.label}. It goes straight to keeping the apps calm, ad-free and inexpensive.</p>
+        <div class="btn-row">
+          <a class="btn btn--accent" href={site.donate.url} rel="noopener">Support on {site.donate.label}</a>
+        </div>
+        <p class="faint small">You’ll leave kunj.company for buymeacoffee.com, which has its own privacy policy.</p>
+      </div>
+      <div class="coffee__art"><Pebbles seed={23} count={22} /></div>
+    </section>
+
+    <section class="nl-block" id="newsletter" aria-labelledby="newsletter-h">
+      <h2 id="newsletter-h">How do I hear about new apps?</h2>
+      <p class="muted">Join the newsletter. It will be rare and calm: a note when Dotweek, finCrow or Quizzed launches, and the odd update worth your time.</p>
+      <Newsletter id="support-nl" />
+    </section>
+
+    <section aria-labelledby="ways-h">
+      <h2 id="ways-h">What are other ways to help?</h2>
+      <ul class="ways">
+        <li class="card">
+          <h3>Star a repo on GitHub</h3>
+          <p>Stars help other people find the apps. <a href={github.org}>Kunj Company on GitHub</a>.</p>
+        </li>
+        <li class="card">
+          <h3>Report a bug</h3>
+          <p>Found something broken? Open an issue for {github.issues.map((r, i) => <>{i > 0 && (i === github.issues.length - 1 ? ' or ' : ', ')}<a href={r.href}>{r.name}</a></>)}.</p>
+        </li>
+        <li class="card">
+          <h3>Tell a friend</h3>
+          <p>Word of mouth is how small apps grow. Send someone the <a href="/products/">list of products</a> if one might help them.</p>
+        </li>
+        <li class="card">
+          <h3>Write a review</h3>
+          <p>A few honest lines on a blog, a forum or a store listing help more than you’d think.</p>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="narrow section">
+    <Faq items={faqs} heading="Questions about supporting Kunj Company" />
+    <p class="faint small">Why are there no ads at all? Read <a href="/manifesto/">the manifesto</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .support > section { margin-bottom: var(--s-8); }
+  .coffee { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-6); align-items: center; padding: clamp(2rem, 5vw, 3.5rem); }
+  .coffee__art { max-width: 240px; justify-self: center; width: 100%; }
+  .nl-block { max-width: 640px; }
+  .ways { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s-4); }
+  .ways li { margin: 0; padding: var(--s-5); }
+  .ways h3 { font-size: 1.2rem; }
+  .ways p { margin: 0; color: var(--ink-2); }
+  @media (max-width: 720px) { .coffee { grid-template-columns: 1fr; } .coffee__art { order: -1; max-width: 160px; justify-self: start; } }
+</style>

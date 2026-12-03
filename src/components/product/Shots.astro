@@ -1,0 +1,52 @@
+---
+/**
+ * Screenshots. Tall phone screens go in a horizontal scroll strip; wider images
+ * (composites, desktop views) sit in a responsive grid. Lazy, sized, async-decoded.
+ */
+import type { Shot } from '@/data/products';
+interface Props { shots: Shot[]; name: string }
+const { shots, name } = Astro.props;
+const phone = shots.filter((s) => s.height / s.width >= 1.6);
+const wide = shots.filter((s) => s.height / s.width < 1.6);
+---
+{shots.length > 0 && (
+  <div class="shots">
+    {wide.length > 0 && (
+      <div class:list={['shots__grid', { 'shots__grid--single': wide.every((s) => s.width / s.height > 1.5) }]}>
+        {wide.map((s) => (
+          <figure class="shots__fig reveal">
+            <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
+            {s.caption && <figcaption>{s.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
+    {phone.length > 0 && (
+      <ul class="shots__strip" role="list" tabindex="0" aria-label={`${name} phone screenshots (scrolls sideways)`}>
+        {phone.map((s) => (
+          <li>
+            <figure class="shots__phone">
+              <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
+              {s.caption && <figcaption>{s.caption}</figcaption>}
+            </figure>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+)}
+
+<style>
+  .shots { display: grid; gap: var(--s-6); }
+  .shots__grid { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+  .shots__grid--single { grid-template-columns: 1fr; }
+  .shots__fig { margin: 0; }
+  .shots__fig img, .shots__phone img { width: 100%; height: auto; border-radius: var(--r-2); border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); }
+  figcaption { font-size: .88rem; color: var(--ink-3); margin-top: var(--s-3); }
+
+  .shots__strip { list-style: none; margin: 0; padding: var(--s-2) 0 var(--s-4); display: grid; grid-auto-flow: column; grid-auto-columns: clamp(180px, 56vw, 250px); gap: var(--s-5); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .shots__strip li { margin: 0; scroll-snap-align: start; }
+  .shots__strip:focus-visible { outline-offset: 6px; }
+  .shots__phone { margin: 0; }
+  .shots__phone img { border-radius: 22px; }
+</style>

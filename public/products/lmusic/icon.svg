@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108" role="img" aria-label="LMusic">
+  <title>LMusic</title>
+  <!-- Hand-translated from LMusic-player/app/src/main/res/drawable/lmusic_icon_background.xml + lmusic_icon_foreground.xml -->
+  <path fill="#18181B" d="M0,0h108v108h-108z"/>
+  <path fill="#FFFFFF" d="M38,36a4,4 0,0 1,4 -4h2a4,4 0,0 1,4 4v30h20a4,4 0,0 1,4 4v2a4,4 0,0 1,-4 4h-26a4,4 0,0 1,-4 -4z"/>
+  <path fill="#C2410C" d="M58,46a8,8 0,1 0,16 0a8,8 0,1 0,-16 0z"/>
+</svg>

@@ -1,0 +1,121 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+import ProductHero from '@/components/product/ProductHero.astro';
+import Block from '@/components/product/Block.astro';
+import CompareTable from '@/components/product/CompareTable.astro';
+import { bySlug, type Product } from '@/data/products';
+import { comparisons, type Comparison } from '@/data/comparisons';
+import { graph, webPage, breadcrumbs, faqPage, productId } from '@/lib/schema';
+
+export function getStaticPaths() {
+  return comparisons
+    .filter((c) => bySlug(c.product))
+    .map((c) => ({ params: { product: c.product, slug: c.slug }, props: { c, p: bySlug(c.product)! } }));
+}
+
+interface Props { c: Comparison; p: Product }
+const { c, p } = Astro.props;
+const path = `/products/${p.slug}/${c.slug}/`;
+const label = c.label ?? c.title;
+const trail = [
+  { name: 'Home', path: '/' },
+  { name: 'Products', path: '/products/' },
+  { name: p.name, path: `/products/${p.slug}/` },
+  { name: label, path },
+];
+const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const faqs = c.faqs ?? [];
+const rest = comparisons.filter((x) => x !== c);
+const others = [...rest.filter((x) => x.product === p.slug), ...rest.filter((x) => x.product !== p.slug)].slice(0, 3);
+const highlight = c.columns ? c.columns.slice(1).findIndex((x) => x === p.name) : -1;
+
+const schema = graph(
+  webPage({ path, title: c.title, description: c.description, updated: c.updated, about: productId(p) }),
+  breadcrumbs(trail),
+  ...(faqs.length ? [faqPage(faqs, path)] : []),
+);
+---
+<Base path={path} title={c.title} description={c.description} schema={schema} updated={c.updated}>
+  <div class="cmp-page" style={`--pc:${p.color}`}>
+    <ProductHero product={p} trail={trail} title={c.h1 ?? c.title} answer={c.summary ?? c.description} updated={c.updated} kicker={`${p.name} · Comparison`} compact />
+
+    {c.checked && (
+      <p class="wrap checked">
+        Facts about other apps last checked on <time datetime={c.checked}>{fmt(c.checked)}</time> from their own websites and listings. Written by Kunj Company, which makes {p.name}.
+      </p>
+    )}
+
+    {c.columns && c.rows && (
+      <Block id="table" kicker="Side by side" heading="The comparison" wide>
+        <CompareTable caption={label} columns={c.columns} rows={c.rows} highlight={highlight >= 0 ? highlight : undefined} note={c.tableNote} />
+      </Block>
+    )}
+
+    {c.sections?.map((s, i) => (
+      <Block id={`s${i + 1}`} heading={s.heading}>
+        {s.paragraphs?.map((x) => <p>{x}</p>)}
+        {s.items && <ul>{s.items.map((x) => <li>{x}</li>)}</ul>}
+      </Block>
+    ))}
+
+    {c.choices && c.choices.length > 0 && (
+      <Block id="choose" kicker="Choosing" heading="Which should you choose?" wide>
+        <div class="choices">
+          {c.choices.map((b) => (
+            <div class="choice">
+              <h3>{b.heading}</h3>
+              <ul>{b.items.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </Block>
+    )}
+
+    {c.verdict && (
+      <Block id="verdict" kicker="Verdict" heading="The short verdict">
+        <p class="verdict">{c.verdict}</p>
+        <div class="btn-row">
+          <a class="btn" href={`/products/${p.slug}/`}>{p.name} by Kunj Company</a>
+          {p.cta && <a class="btn btn--ghost" href={p.cta.href} rel="noopener">{p.cta.label}</a>}
+        </div>
+      </Block>
+    )}
+
+    <Faq items={faqs} heading="Questions" />
+
+    {c.sources && c.sources.length > 0 && (
+      <Block id="sources" kicker="Sources" heading="Where these facts come from">
+        <ol class="sources">
+          {c.sources.map((s) => (
+            <li><a href={s.url} rel="noopener">{s.label}</a> <span class="faint">({new URL(s.url).hostname.replace(/^www\./, '')}{c.checked ? `, accessed ${fmt(c.checked)}` : ''})</span></li>
+          ))}
+        </ol>
+        <p class="faint small">Spotted something out of date? <a href="/contact/">Tell Kunj Company</a> and it will be corrected.</p>
+      </Block>
+    )}
+
+    {others.length > 0 && (
+      <Block id="more" kicker="More" heading="Other comparisons">
+        <ul class="more">
+          {others.map((o) => <li><a href={`/products/${o.product}/${o.slug}/`}>{o.label ?? o.title}</a></li>)}
+        </ul>
+      </Block>
+    )}
+  </div>
+</Base>
+
+<style>
+  .checked { font-size: .9rem; color: var(--ink-3); margin-top: var(--s-5); margin-bottom: var(--s-5); }
+  .cmp-page :global(.faq) { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+  .cmp-page :global(.faq h2) { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: var(--s-5); }
+  .choices { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .choice { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-3); padding: var(--s-6); }
+  .choice:first-child { border-top: 3px solid var(--pc); }
+  .choice h3 { font-size: 1.3rem; }
+  .choice ul { margin: 0; }
+  .verdict { font: 420 clamp(1.25rem, 2vw, 1.5rem)/1.45 var(--f-display); color: var(--ink); }
+  .sources { padding-left: 1.4em; }
+  .sources li { overflow-wrap: anywhere; }
+  .more { margin: 0; }
+</style>

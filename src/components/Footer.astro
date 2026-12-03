@@ -1,0 +1,61 @@
+---
+import Logo from './Logo.astro';
+import { site } from '@/data/site';
+import { products } from '@/data/products';
+const year = new Date().getFullYear();
+const socials = [
+  { label: 'GitHub', href: site.social.github },
+  { label: 'Instagram', href: site.social.instagram },
+  { label: 'X (Twitter)', href: site.social.x },
+].filter((s) => s.href);
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <Logo />
+        <p class="muted">{site.tagline}. A small, independent product studio from {site.location.locality}, {site.location.region}.</p>
+        <p class="jp" lang="ja" title="Be calm">落ち着いて <span class="faint" lang="en">— be calm</span></p>
+      </div>
+      <nav aria-label="Products">
+        <h2>Products</h2>
+        <ul>{products.map((p) => <li><a href={`/products/${p.slug}/`}>{p.name}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Studio">
+        <h2>Studio</h2>
+        <ul>
+          <li><a href="/manifesto/">Manifesto</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/journal/">Journal</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/press/">Press kit</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Elsewhere">
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a href="/support/">Support us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          {socials.map((s) => <li><a href={s.href} rel="me noopener">{s.label}</a></li>)}
+          <li><a href="/rss.xml">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__base">
+      <p>© {site.foundingYear}–{year} {site.name}. Made by {site.founder.name}.</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/llms.txt">llms.txt</a></p>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--line); margin-top: var(--s-8); padding-block: var(--s-7) var(--s-5); background: var(--paper-2); font-size: .95rem; }
+  .site-footer__grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: var(--s-6); }
+  .site-footer__brand p { max-width: 34ch; margin-top: var(--s-4); }
+  .site-footer h2 { font: 600 .78rem/1 var(--f-text); text-transform: uppercase; letter-spacing: .14em; color: var(--ink-3); margin-bottom: var(--s-4); }
+  .site-footer ul { list-style: none; padding: 0; margin: 0; }
+  .site-footer a { color: var(--ink-2); text-decoration: none; }
+  .site-footer a:hover { color: var(--ink); text-decoration: underline; }
+  .site-footer__base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-3); border-top: 1px solid var(--line); margin-top: var(--s-7); padding-top: var(--s-5); color: var(--ink-3); font-size: .875rem; }
+  .site-footer__base p { margin: 0; }
+  @media (max-width: 820px) { .site-footer__grid { grid-template-columns: 1fr 1fr; } .site-footer__brand { grid-column: 1 / -1; } }
+</style>

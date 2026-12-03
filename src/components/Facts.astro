@@ -1,0 +1,12 @@
+---
+interface Props { rows: { label: string; value: string; href?: string }[]; caption?: string }
+const { rows, caption } = Astro.props;
+---
+<table class="facts">
+  {caption && <caption class="visually-hidden">{caption}</caption>}
+  <tbody>
+    {rows.filter((r) => r.value).map((r) => (
+      <tr><th scope="row">{r.label}</th><td>{r.href ? <a href={r.href}>{r.value}</a> : r.value}</td></tr>
+    ))}
+  </tbody>
+</table>

@@ -1,0 +1,48 @@
+---
+/**
+ * Newsletter sign-up. While site.newsletter.action is empty the form renders
+ * disabled with "Newsletter opening soon". Set the action (a provider's form
+ * endpoint) and it goes live: a plain POST with the email field named from
+ * site.newsletter.emailField. No client JS.
+ */
+import { site } from '@/data/site';
+interface Props { id?: string; compact?: boolean }
+const { id = 'newsletter', compact = false } = Astro.props;
+const live = Boolean(site.newsletter.action);
+const inputId = `${id}-email`;
+const noteId = `${id}-note`;
+---
+<form
+  class:list={['nl', { 'nl--compact': compact, 'nl--soon': !live }]}
+  method="post"
+  action={live ? site.newsletter.action : undefined}
+  aria-describedby={noteId}
+>
+  <label class="visually-hidden" for={inputId}>Email address</label>
+  <div class="field">
+    <input
+      class="input"
+      id={inputId}
+      type="email"
+      name={site.newsletter.emailField}
+      autocomplete="email"
+      placeholder="you@example.com"
+      required
+      disabled={!live}
+    />
+    <button class="btn" type="submit" disabled={!live}>{live ? 'Subscribe' : 'Opening soon'}</button>
+  </div>
+  <p class="nl__note" id={noteId}>
+    {live
+      ? 'Rare, calm updates: launches and the odd note. Unsubscribe any time.'
+      : 'Newsletter opening soon. It will be rare and calm: launches and the odd note, nothing more.'}
+  </p>
+</form>
+<style>
+  .nl { max-width: 520px; }
+  .nl__note { font-size: .9rem; color: var(--ink-2); margin: var(--s-3) 0 0; }
+  .nl--soon .input, .nl--soon .btn { cursor: not-allowed; }
+  .nl--soon .btn { background: var(--paper-2); color: var(--ink-2); border-color: var(--line); }
+  .nl--soon .btn:hover { transform: none; }
+  .nl--soon .input { opacity: .75; }
+</style>

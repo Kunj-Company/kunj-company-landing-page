@@ -1,0 +1,14 @@
+---
+import Crumbs from './Crumbs.astro';
+interface Props { kicker?: string; title: string; answer?: string; trail?: { name: string; path: string }[]; updated?: string }
+const { kicker, title, answer, trail, updated } = Astro.props;
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<header class="page-head wrap">
+  {trail && <Crumbs trail={trail} />}
+  {kicker && <p class="kicker">{kicker}</p>}
+  <h1>{title}</h1>
+  {answer && <p class="answer lead">{answer}</p>}
+  {updated && <p class="updated">Updated <time datetime={updated}>{fmt(updated)}</time></p>}
+  <slot />
+</header>

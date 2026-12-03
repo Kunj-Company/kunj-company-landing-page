@@ -1,0 +1,168 @@
+---
+import Base from '@/layouts/Base.astro';
+import Facts from '@/components/Facts.astro';
+import Faq from '@/components/Faq.astro';
+import ProductCard from '@/components/ProductCard.astro';
+import ProductHero from '@/components/product/ProductHero.astro';
+import Block from '@/components/product/Block.astro';
+import Shots from '@/components/product/Shots.astro';
+import { products, bySlug, statusLabel, type Product } from '@/data/products';
+import { comparisons } from '@/data/comparisons';
+import { graph, webPage, app, breadcrumbs, faqPage, productId } from '@/lib/schema';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+
+interface Props { product: Product }
+const { product: p } = Astro.props;
+const path = `/products/${p.slug}/`;
+const upcoming = p.status === 'upcoming';
+const title = p.seo.title || `${p.name}: ${p.tagline}`;
+const description = p.seo.description || p.answer;
+const trail = [
+  { name: 'Home', path: '/' },
+  { name: 'Products', path: '/products/' },
+  { name: p.name, path },
+];
+
+const facts = [
+  { label: 'Made by', value: p.madeBy ?? '' },
+  { label: 'Published by', value: p.publishedBy ?? '' },
+  { label: 'Status', value: statusLabel[p.status] + (p.version ? ` · version ${p.version}` : upcoming ? ' · no public date yet' : '') },
+  { label: 'Platforms', value: p.platforms.join(', ') },
+  { label: 'Category', value: p.category },
+  { label: 'Cost', value: p.cost },
+  { label: 'Open source', value: p.openSource ? `Yes, ${p.licence} licence` : p.source?.note ? `No. ${p.source.note}.` : 'No' },
+  { label: 'Account needed', value: p.account ?? '' },
+  { label: 'Where your data lives', value: p.dataLives ?? '' },
+  { label: 'Website', value: p.website?.label ?? (upcoming ? 'Not public yet' : ''), href: p.website?.href },
+  { label: 'Source code', value: p.source?.label ?? (upcoming ? 'Not public' : ''), href: p.source?.href },
+];
+
+const related = comparisons.filter((c) => c.product === p.slug);
+const sibling = p.sibling ? bySlug(p.sibling.slug) : undefined;
+const others = products.filter((x) => x.slug !== p.slug);
+const webOnly = !p.platforms.some((x) => /android|ios|wear/i.test(x)) || p.slug === 'yuyu';
+const privacyHeading = webOnly ? 'Where your data goes' : 'What leaves your device';
+
+const schema = graph(
+  webPage({ path, title, description, updated: p.updated, about: productId(p) }),
+  app(p),
+  breadcrumbs(trail),
+  faqPage(p.faqs, path),
+);
+---
+<Base path={path} title={title} description={description} schema={schema} updated={p.updated}>
+  <div class="hub" style={`--pc:${p.color}`}>
+    <ProductHero product={p} trail={trail} title={p.h1 ?? p.name} answer={p.answer} updated={p.updated} />
+
+    {upcoming && (
+      <aside class="wrap soon reveal" aria-label="Launch status">
+        <p><strong>{p.name} is coming soon.</strong> It is not publicly available yet, there is no launch date, and pricing will be announced at launch. <a href="/support/">Join the newsletter on the support page</a> to hear when it opens.</p>
+      </aside>
+    )}
+
+    <Block id="facts" kicker="At a glance" heading={`${p.name} facts`}>
+      <Facts rows={facts} caption={`Key facts about ${p.name}`} />
+    </Block>
+
+    {p.story && p.story.length > 0 && (
+      <Block id="why" kicker="Why it exists" heading={upcoming ? `What ${p.name} is for` : `Why ${p.name}`}>
+        {p.story.map((s, i) => <p class:list={{ 'lede': i === 0 }}>{s}</p>)}
+        <p class="muted">It follows the same rules as everything from Kunj Company: no ads, nothing sold, and a plain list of what leaves your device. <a href="/manifesto/">Read how Kunj Company builds software</a>.</p>
+      </Block>
+    )}
+
+    <Block id="features" kicker={upcoming ? 'Planned' : 'Features'} heading={upcoming ? 'What is planned' : 'What it does'}>
+      <ol class="feats">
+        {p.features.map((f) => <li>{f}</li>)}
+      </ol>
+      {upcoming && <p class="faint small">Features describe the current development build and may change before launch.</p>}
+    </Block>
+
+    {p.shots.length > 0 && (
+      <Block id="screens" kicker="Screens" heading={upcoming ? 'Early screenshots' : 'Screenshots'} wide>
+        <Shots shots={p.shots} name={p.name} />
+      </Block>
+    )}
+
+    <Block id="privacy" kicker="Privacy" heading={privacyHeading}>
+      <ul class="priv">
+        {p.privacy.map((x) => <li>{x}</li>)}
+      </ul>
+    </Block>
+
+    <Block id="for" kicker="Who it is for" heading={`Who ${p.name} is for`}>
+      <p class="lede">{p.audience}</p>
+    </Block>
+
+    {p.credits && p.credits.length > 0 && (
+      <Block id="credits" kicker="Credits" heading="Who makes it">
+        <ul class="credits">
+          {p.credits.map((c) => <li>{c}</li>)}
+        </ul>
+      </Block>
+    )}
+
+    {related.length > 0 && (
+      <Block id="compare" kicker="Compare" heading={`How ${p.name} compares`}>
+        <ul class="cmp" role="list">
+          {related.map((c) => (
+            <li>
+              <a class="cmp__link" href={`/products/${p.slug}/${c.slug}/`}>
+                <span class="cmp__title">{c.label ?? c.title}</span>
+                <span class="cmp__desc">{c.summary ? c.summary.split('. ')[0] + '.' : c.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Block>
+    )}
+
+    <Faq items={p.faqs} heading={`${p.name} questions`} />
+
+    <section class="wrap more" aria-labelledby="more-h">
+      <h2 id="more-h">More from Kunj Company</h2>
+      {sibling && p.sibling && (
+        <p class="muted">Pairs well with <a href={`/products/${sibling.slug}/`}>{p.sibling.text}</a>. Or browse <a href="/products/">every app by Kunj Company</a>.</p>
+      )}
+      <div class="grid grid--3 more__grid">
+        {others.map((o) => <ProductCard product={o} />)}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .hub :global(.faq) { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+  .hub :global(.faq h2) { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: var(--s-5); }
+  .hub :global(.facts) { margin-top: 0; }
+
+  .soon { margin-top: var(--s-6); margin-bottom: var(--s-2); }
+  .soon p { margin: 0; padding: var(--s-5) var(--s-6); border-radius: var(--r-3); background: color-mix(in srgb, var(--pc) 7%, var(--card)); border: 1px solid color-mix(in srgb, var(--pc) 22%, var(--line)); max-width: none; }
+
+  .lede { font-size: 1.15rem; line-height: 1.6; color: var(--ink); }
+
+  .feats { list-style: none; padding: 0; margin: 0 0 var(--s-4); counter-reset: f; display: grid; gap: var(--s-3); }
+  .feats li { counter-increment: f; position: relative; margin: 0; padding: var(--s-4) var(--s-4) var(--s-4) 3.4rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-2); }
+  .feats li::before { content: counter(f, decimal-leading-zero); position: absolute; left: var(--s-4); top: var(--s-4); font: 500 .95rem/1.65 var(--f-display); color: var(--ink-3); }
+  .feats li::after { content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 3px; border-radius: 0 3px 3px 0; background: var(--pc); opacity: .7; }
+
+  .priv, .credits { padding: 0; list-style: none; margin: 0; }
+  .priv li, .credits li { position: relative; padding-left: 1.6rem; margin: 0 0 var(--s-4); }
+  .priv li::before { content: ''; position: absolute; left: 0; top: .55em; width: .6rem; height: .6rem; border-radius: 50%; border: 2px solid var(--pc); }
+  .credits li::before { content: '—'; position: absolute; left: 0; color: var(--ink-3); }
+
+  .cmp { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); }
+  .cmp li { margin: 0; }
+  .cmp__link { display: block; padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-2); background: var(--card); text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+  .cmp__link:hover { border-color: color-mix(in srgb, var(--pc) 50%, var(--line)); transform: translateY(-2px); }
+  .cmp__title { display: block; font: 520 1.25rem/1.25 var(--f-display); color: var(--ink); margin-bottom: var(--s-2); }
+  .cmp__title::after { content: ' →'; color: var(--ink-3); }
+  .cmp__desc { display: block; color: var(--ink-2); font-size: .97rem; }
+
+  .more { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+  .more h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
+  .more__grid { margin-top: var(--s-5); }
+</style>

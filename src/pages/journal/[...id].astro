@@ -1,0 +1,94 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import SupportBand from '@/components/studio/SupportBand.astro';
+import PostList from '@/components/studio/PostList.astro';
+import { getPosts } from '@/lib/routes';
+import { bySlug } from '@/data/products';
+import { fmtDate, iso, readingTime } from '@/components/studio/content';
+import { site } from '@/data/site';
+import { graph, webPage, breadcrumbs, article } from '@/lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post, others: posts.filter((p) => p.id !== post.id).slice(0, 2) } }));
+}
+
+interface Props { post: CollectionEntry<'journal'>; others: CollectionEntry<'journal'>[] }
+const { post, others } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const path = `/journal/${post.id}/`;
+const published = iso(d.published);
+const updated = iso(d.updated);
+const trail = [{ name: 'Home', path: '/' }, { name: 'Journal', path: '/journal/' }, { name: d.title, path }];
+const related = d.products.map((s) => bySlug(s)).filter((p) => p !== undefined);
+const schema = graph(
+  webPage({ path, title: d.title, description: d.description, updated }),
+  breadcrumbs(trail),
+  article({ path, title: d.title, description: d.description, published, updated }),
+);
+---
+<Base path={path} title={d.title} description={d.description} schema={schema} ogType="article" published={published} updated={updated}>
+  <article class="post">
+    <header class="page-head narrow">
+      <Crumbs trail={trail} />
+      <p class="kicker">Journal</p>
+      <h1>{d.title}</h1>
+      {d.answer && <p class="answer lead">{d.answer}</p>}
+      <p class="post__meta">
+        By <a href="/about/#founder" rel="author">{site.founder.name}</a>
+        <span aria-hidden="true"> · </span>
+        Published <time datetime={published}>{fmtDate(d.published)}</time>
+        <span aria-hidden="true"> · </span>
+        {readingTime(post.body)} min read
+      </p>
+      <p class="updated">Updated <time datetime={updated}>{fmtDate(d.updated)}</time></p>
+    </header>
+
+    <div class="narrow prose post__body">
+      <Content />
+    </div>
+
+    {related.length > 0 && (
+      <aside class="narrow post__related" aria-labelledby="related-h">
+        <h2 id="related-h">Products in this post</h2>
+        <ul>
+          {related.map((p) => (
+            <li style={`--pc:${p.color}`}>
+              <a href={`/products/${p.slug}/`}><span class="dot" aria-hidden="true"></span>{p.name}</a>
+              <span class="faint"> — {p.category.toLowerCase()}</span>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+  </article>
+
+  {others.length > 0 && (
+    <section class="narrow section" aria-labelledby="more-h">
+      <h2 id="more-h">More from the journal</h2>
+      <PostList posts={others} />
+      <p><a href="/journal/">All journal posts →</a></p>
+    </section>
+  )}
+
+  <SupportBand id="post-support" />
+</Base>
+
+<style>
+  .post__meta { font-size: .9rem; color: var(--ink-3); margin-top: var(--s-4); }
+  .post__meta a { color: var(--ink-2); }
+  .post__body { padding-bottom: var(--s-6); }
+  .post__body :global(p), .post__body :global(li) { font-size: 1.1rem; line-height: 1.75; }
+  .post__body :global(h2) { font-size: clamp(1.45rem, 2.4vw, 1.9rem); }
+  .post__body :global(blockquote) { margin: var(--s-5) 0; padding-left: var(--s-5); border-left: 3px solid var(--accent); font-family: var(--f-display); font-size: 1.2rem; color: var(--ink-2); }
+  .post__related { border-top: 1px solid var(--line); padding-top: var(--s-5); margin-bottom: var(--s-7); }
+  .post__related h2 { font: 600 .78rem/1.2 var(--f-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .post__related ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
+  .post__related li { margin: 0; }
+  .post__related a { font-weight: 600; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: .5em; }
+  .post__related a:hover { text-decoration: underline; }
+  .dot { width: .6em; height: .6em; border-radius: 50%; background: var(--pc); }
+</style>

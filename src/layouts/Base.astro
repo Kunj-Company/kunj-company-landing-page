@@ -1,0 +1,85 @@
+---
+import '@/styles/global.css';
+import display from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import text from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import { site, abs } from '@/data/site';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+
+interface Props {
+  /** Canonical path with trailing slash, e.g. "/about/". */
+  path: string;
+  title: string;
+  description: string;
+  /** Full JSON-LD object from graph(). */
+  schema?: object;
+  ogType?: 'website' | 'article';
+  /** ISO date of last meaningful change. */
+  updated?: string;
+  published?: string;
+  noindex?: boolean;
+  /** Override OG image path (defaults to /og/<path>.png). */
+  ogImage?: string;
+}
+const { path, title, description, schema, ogType = 'website', updated, published, noindex = false, ogImage } = Astro.props;
+const canonical = abs(path);
+const fullTitle = path === '/' || title.includes(site.name) ? title : `${title} | ${site.name}`;
+const og = abs(ogImage ?? `/og${path === '/' ? '/home' : path.replace(/\/$/, '')}.png`);
+const fontFaces = `
+@font-face{font-family:'Fraunces Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${display}) format('woff2-variations')}
+@font-face{font-family:'Hanken Grotesk Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${text}) format('woff2-variations')}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <meta name="author" content={site.founder.name} />
+    <meta name="publisher" content={site.name} />
+    {site.verification.google && <meta name="google-site-verification" content={site.verification.google} />}
+    {site.verification.bing && <meta name="msvalidate.01" content={site.verification.bing} />}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${title} — ${site.name}`} />
+    <meta property="og:locale" content={site.ogLocale} />
+    {published && <meta property="article:published_time" content={published} />}
+    {updated && <meta property="article:modified_time" content={updated} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={site.themeLight} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={site.themeDark} media="(prefers-color-scheme: dark)" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} journal`} href="/rss.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={text} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFaces}></style>
+    {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
