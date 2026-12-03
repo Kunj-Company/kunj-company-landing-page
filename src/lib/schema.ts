@@ -3,6 +3,10 @@ import type { Product, QA } from '@/data/products';
 
 /** JSON-LD builders. Every page emits one @graph; org, founder and website are always included so references resolve. */
 
+/** Inline references: Google may not resolve @id across nodes, so name/url/logo travel with them. */
+const orgRef = () => ({ '@type': 'Organization', '@id': ids.org, name: site.name, url: `${site.url}/`, logo: abs('/icon-512.png') });
+const founderRef = () => ({ '@type': 'Person', '@id': ids.founder, name: site.founder.name, url: site.founder.url });
+
 export const organization = () => ({
   '@type': 'Organization',
   '@id': ids.org,
@@ -42,9 +46,10 @@ export const website = () => ({
   '@id': ids.website,
   url: `${site.url}/`,
   name: site.name,
+  alternateName: ['Kunj Co', 'kunj.company'],
   description: site.description,
   inLanguage: 'en',
-  publisher: { '@id': ids.org },
+  publisher: orgRef(),
 });
 
 export const productId = (p: Product) => `${site.url}/products/${p.slug}/#app`;
@@ -65,8 +70,8 @@ export const app = (p: Product) => ({
   featureList: p.features,
   ...(p.status === 'upcoming' ? { creativeWorkStatus: 'In development' } : {}),
   ...(p.shots.length ? { screenshot: p.shots.map((s) => abs(s.src)) } : {}),
-  author: { '@id': ids.founder },
-  publisher: { '@id': ids.org },
+  author: founderRef(),
+  publisher: orgRef(),
   ...(p.site || p.links.length ? { sameAs: [p.site, ...p.links.map((l) => l.href)].filter((x, i, a) => x && a.indexOf(x) === i) } : {}),
 });
 
@@ -104,8 +109,8 @@ export const article = (o: { path: string; title: string; description: string; p
   datePublished: o.published,
   dateModified: o.updated,
   inLanguage: 'en',
-  author: { '@id': ids.founder },
-  publisher: { '@id': ids.org },
+  author: founderRef(),
+  publisher: orgRef(),
   mainEntityOfPage: { '@id': `${abs(o.path)}#webpage` },
 });
 

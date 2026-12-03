@@ -1,21 +1,33 @@
 import type { APIRoute } from 'astro';
 import { abs } from '@/data/site';
 import { allPages, ogPath } from '@/lib/routes';
+import { products } from '@/data/products';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Every indexable page with its last-changed date and its share image. */
+/** Real product screenshots (not logos) for product hub pages. */
+const shots = (path: string) => {
+  const p = products.find((x) => path === `/products/${x.slug}/`);
+  return (p?.shots ?? [])
+    .map((s) => `
+    <image:image>
+      <image:loc>${abs(s.src)}</image:loc>
+      <image:title>${esc(s.alt)}</image:title>
+    </image:image>`)
+    .join('');
+};
+
+/** Every indexable page with its last-changed date, share image and screenshots. (Google ignores changefreq/priority, so they are omitted.) */
 export const GET: APIRoute = async () => {
   const urls = (await allPages())
     .map(
       (p) => `  <url>
     <loc>${abs(p.path)}</loc>
     <lastmod>${p.updated}</lastmod>
-    <priority>${p.priority.toFixed(1)}</priority>
     <image:image>
       <image:loc>${abs(ogPath(p.path))}</image:loc>
       <image:title>${esc(p.title)}</image:title>
-    </image:image>
+    </image:image>${shots(p.path)}
   </url>`,
     )
     .join('\n');

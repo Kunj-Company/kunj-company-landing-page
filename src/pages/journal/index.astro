@@ -27,6 +27,17 @@ const schema = graph(
     <h2 class="visually-hidden">All posts</h2>
     {posts.length ? <PostList posts={posts} /> : <p class="muted">The first posts are on their way.</p>}
 
+    <section class="journal__about" aria-labelledby="journal-about-h">
+      <h2 id="journal-about-h">What does the Kunj Company journal cover?</h2>
+      <p>Three kinds of notes, all written by the founder, Abhiram N J:</p>
+      <ul>
+        <li><strong>Releases.</strong> What changed in <a href="/products/cycler/">Cycler</a>, <a href="/products/lmusic/">LMusic</a> and <a href="/products/yuyu/">Yuyu</a>, and when the coming products — <a href="/products/dotweek/">Dotweek</a>, <a href="/products/fincrow/">finCrow</a> and <a href="/products/quizzed/">Quizzed</a> — are ready.</li>
+        <li><strong>Build notes.</strong> Design and engineering decisions: why an app works without an account, what stays on your device, and the trade-offs that came with it.</li>
+        <li><strong>Short essays.</strong> What calm, humane and inexpensive software means in practice, following the <a href="/manifesto/">Kunj Company manifesto</a>.</li>
+      </ul>
+      <p class="muted">Posts are dated and updated in place when facts change. Each app's full version history lives in its own GitHub releases.</p>
+    </section>
+
     <section class="journal__nl card" aria-labelledby="journal-nl-h">
       <h2 id="journal-nl-h">Get new posts by email</h2>
       <p class="muted">A short note when something launches or changes. Nothing more.</p>
@@ -38,6 +49,8 @@ const schema = graph(
 <style>
   .feed { font-size: .92rem; margin: var(--s-3) 0 0; }
   .journal { padding-bottom: var(--s-8); }
+  .journal__about { margin-top: var(--s-8); }
+  .journal__about h2 { font-size: 1.5rem; }
   .journal__nl { margin-top: var(--s-8); }
   .journal__nl h2 { font-size: 1.5rem; }
 </style>

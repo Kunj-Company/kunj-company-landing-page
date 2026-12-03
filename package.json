@@ -6,7 +6,7 @@
   "description": "The website of Kunj Company, a small product studio making products for a calmer life.",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-site.mjs",
+    "build": "astro build && node scripts/make-md.mjs && node scripts/check-site.mjs",
     "preview": "astro preview",
     "check": "node scripts/check-site.mjs",
     "indexnow": "node scripts/indexnow.mjs"

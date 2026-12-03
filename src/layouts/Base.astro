@@ -62,11 +62,13 @@ const fontFaces = `
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content={site.themeLight} />
     <link rel="alternate" type="application/rss+xml" title={`${site.name} journal`} href="/rss.xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    {!noindex && <link rel="alternate" type="text/markdown" href={abs(`${path}index.md`)} />}
 
     <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={text} as="font" type="font/woff2" crossorigin />

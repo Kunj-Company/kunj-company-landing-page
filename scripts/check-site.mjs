@@ -48,6 +48,7 @@ const pages = files.filter((f) => f.endsWith('.html'));
 const titles = new Map();
 const descriptions = new Map();
 const indexable = new Set();
+const dates = new Map();
 
 // "Kunj" must always be followed by "Company" in visible text. Allowed: "kunj.company", "Kunj Co" (accepted short form),
 // the word quoted when it is the subject ("Kunj" means small) and the meaning sentence from site.ts ("Kunj means small").
@@ -137,7 +138,15 @@ for (const file of pages) {
     if (descriptions.has(desc)) add(name, `same description as ${descriptions.get(desc)}`);
     descriptions.set(desc, name);
   }
-  if (!noindex) indexable.add(url);
+  if (!noindex) {
+    indexable.add(url);
+    // Date signals: JSON-LD WebPage dateModified and the visible "Updated" <time> must agree (sitemap checked below).
+    const ld = html.match(/"@id":"[^"]*#webpage"[^]*?"dateModified":"([^"]+)"/)?.[1] ?? html.match(/"dateModified":"([^"]+)"[^]*?"@id":"[^"]*#webpage"/)?.[1];
+    const visible = html.match(/class="updated"[^>]*>[^<]*<time datetime="([^"]+)"/)?.[1];
+    dates.set(url, { ld: ld?.slice(0, 10), visible: visible?.slice(0, 10) });
+    if (ld && visible && ld.slice(0, 10) !== visible.slice(0, 10)) add(name, `visible Updated date ${visible} differs from JSON-LD dateModified ${ld}`);
+    if (!fs.existsSync(path.join(path.dirname(file), 'index.md'))) add(name, 'no Markdown copy (index.md)');
+  }
 }
 
 // Required files.
@@ -152,6 +161,10 @@ if (sitemap) {
   const listed = new Set([...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
   for (const url of indexable) if (!listed.has(url)) add(url.slice(SITE.length), 'indexable page is not in sitemap.xml');
   for (const url of listed) if (!indexable.has(url)) add('sitemap.xml', `lists ${url}, which is not a built indexable page`);
+  for (const m of sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) {
+    const d = dates.get(m[1]);
+    if (d?.ld && d.ld !== m[2].slice(0, 10)) add('sitemap.xml', `lastmod ${m[2]} for ${m[1]} differs from JSON-LD dateModified ${d.ld}`);
+  }
   for (const m of sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) if (!known.has(m[1].slice(SITE.length))) add('sitemap.xml', `image ${m[1]} was not built`);
 }
 const urlsTxt = read('urls.txt');
