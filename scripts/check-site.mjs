@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE = 'https://kunj.company';
+const SITE = 'https://www.kunj.company';
 const ORG_ID = `${SITE}/#organization`;
 const dist = path.resolve('dist');
 const problems = [];

@@ -7,7 +7,7 @@
 export const site = {
   /** Always "Kunj Company", never "Kunj" alone. */
   name: 'Kunj Company',
-  url: 'https://kunj.company',
+  url: 'https://www.kunj.company',
   tagline: 'Products for a calmer life',
   /** The one-sentence description used everywhere (meta, schema, llms.txt, press). */
   description:

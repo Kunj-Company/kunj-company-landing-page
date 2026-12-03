@@ -1,6 +1,6 @@
 // Tells IndexNow search engines (Bing, Yandex, Seznam, Naver and others) which pages exist or changed.
 // Run after a production deploy: `npm run indexnow`. It reads the URL list from the live site.
-const SITE = 'https://kunj.company';
+const SITE = 'https://www.kunj.company';
 const KEY = '4f7c2a9e1b3d4c8e9a6f0b2d5e7c1a38'; // site.indexNowKey in src/data/site.ts; public/<KEY>.txt holds it.
 
 const res = await fetch(`${SITE}/urls.txt`);

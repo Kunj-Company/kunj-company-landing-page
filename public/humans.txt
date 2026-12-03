@@ -8,7 +8,7 @@ From: Kochi, Kerala, India
 Name: Kunj Company
 Meaning: Kunj means small: small products that make your life easier and calmer.
 Founded: 2024
-Site: https://kunj.company/
+Site: https://www.kunj.company/
 GitHub: https://github.com/Kunj-Company
 Support: https://buymeacoffee.com/abhiramnj
 
