@@ -32,7 +32,7 @@ export const homeFaqs: QA[] = [
   { q: 'What is Kunj Company?', a: canonical },
   {
     q: 'Who makes Kunj Company apps?',
-    a: 'Abhiram N J designs, builds and supports them himself, from Kochi, Kerala. Yuyu is also built by Abhiram N J: its web platform is hosted on IdliStack (Tech4Good Community) and its mobile apps are published by Kunj Company.',
+    a: 'Abhiram N J designs, builds and supports them alone, from Kochi, Kerala. Yuyu is also built by Abhiram N J: its web platform is hosted on IdliStack (Tech4Good Community) and its mobile apps are published by Kunj Company.',
   },
   {
     q: 'How much do Kunj Company apps cost?',

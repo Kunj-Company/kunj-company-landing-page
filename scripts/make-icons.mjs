@@ -5,7 +5,7 @@ import sharp from 'sharp';
 
 const pub = path.resolve('public');
 const svg = fs.readFileSync(path.join(pub, 'favicon.svg'));
-const PAPER = '#f4f1ea';
+const PAPER = '#fafaf7';
 
 // Transparent corners for browser tabs and manifests.
 for (const [file, size] of [['favicon-48.png', 48], ['icon-192.png', 192], ['icon-512.png', 512]]) {

@@ -4,28 +4,29 @@ interface Props { product: Product; headingLevel?: 'h2' | 'h3' }
 const { product: p, headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
 ---
-<article class="pcard reveal" style={`--pc:${p.color}`}>
+<article class="pcard">
   <div class="pcard__top">
     {p.icon
-      ? <img class="pcard__icon" src={p.icon} alt={`${p.name} icon`} width="52" height="52" loading="lazy" decoding="async" />
-      : <span class="pcard__icon pcard__icon--blank" aria-hidden="true">{p.name.charAt(0)}</span>}
+      ? <img class="pcard__icon" src={p.icon} alt={`${p.name} app icon`} width="64" height="64" loading="lazy" decoding="async" />
+      : <span class="pcard__icon pcard__icon--blank" style={`background:${p.color}`} aria-hidden="true">{p.name.charAt(0)}</span>}
     <span class={`pill ${p.status === 'live' ? 'pill--live' : ''}`}>{statusLabel[p.status]}</span>
   </div>
   <H class="pcard__name"><a href={`/products/${p.slug}/`}>{p.name}</a></H>
-  <p class="pcard__cat">{p.category} · {p.platforms.join(', ')}</p>
+  <p class="pcard__cat">{p.category} · {p.shortPlatforms ?? p.platforms.join(', ')}</p>
   <p class="pcard__tag">{p.tagline}</p>
+  <span class="pcard__more" aria-hidden="true">Learn more →</span>
 </article>
 <style>
-  .pcard { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-3); padding: var(--s-6); box-shadow: var(--shadow); transition: transform .25s ease, border-color .25s ease; overflow: hidden; }
-  .pcard::after { content: ''; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: var(--pc); opacity: .1; transition: transform .4s ease; }
-  .pcard:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--pc) 45%, var(--line)); }
-  .pcard:hover::after { transform: scale(1.4); }
-  .pcard__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s-5); }
-  .pcard__icon { width: 52px; height: 52px; border-radius: 14px; }
-  .pcard__icon--blank { display: grid; place-items: center; background: var(--pc); color: #fff; font: 600 1.5rem/1 var(--f-display); }
-  .pcard__name { font-size: 1.6rem; margin-bottom: var(--s-2); }
+  .pcard { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-3); padding: var(--s-6); transition: border-color .2s ease, transform .2s ease; }
+  .pcard:hover { border-color: var(--ink-3); transform: translateY(-2px); }
+  .pcard__top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--s-5); }
+  .pcard__icon { width: 64px; height: 64px; border-radius: 15px; object-fit: cover; box-shadow: 0 0 0 1px rgba(20, 20, 19, .08), 0 4px 12px -6px rgba(20, 20, 19, .25); background: #fff; }
+  .pcard__icon--blank { display: grid; place-items: center; color: #fff; font: 650 1.6rem/1 var(--f-display); }
+  .pcard__name { font-size: 1.4rem; margin-bottom: var(--s-1); }
   .pcard__name a { color: var(--ink); text-decoration: none; }
-  .pcard__name a::before { content: ''; position: absolute; inset: 0; z-index: 1; }
-  .pcard__cat { font-size: .88rem; color: var(--ink-3); margin-bottom: var(--s-3); }
-  .pcard__tag { color: var(--ink-2); margin: 0; }
+  .pcard__name a::before { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  .pcard__cat { font-size: .86rem; color: var(--ink-3); margin-bottom: var(--s-3); }
+  .pcard__tag { color: var(--ink-2); margin: 0 0 var(--s-4); }
+  .pcard__more { margin-top: auto; font-size: .9rem; font-weight: 600; color: var(--ink); }
+  .pcard:hover .pcard__more { color: var(--accent-ink); }
 </style>

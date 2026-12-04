@@ -1,28 +1,29 @@
 /* Kunj Company design system — placeholder palette, calm and warm.
    Paper + ink + one persimmon accent + moss. Change tokens here only. */
 :root {
-  --paper: #f4f1ea;
-  --paper-2: #ebe6db;
-  --card: #fbf9f4;
-  --ink: #1b1a17;
-  --ink-2: #4a463f;
-  --ink-3: #6e695f;
-  --line: #d9d2c3;
-  --accent: #d9652f;      /* decorative fills */
-  --accent-ink: #a8441d;  /* text-safe on paper (≥4.5:1) */
-  --moss: #4f5d47;
-  --moss-soft: #dfe3d4;
+  /* Minimal, neutral, light. One accent, used sparingly. */
+  --paper: #fafaf7;
+  --paper-2: #f2f1ec;
+  --card: #ffffff;
+  --ink: #141413;
+  --ink-2: #4b4a46;
+  --ink-3: #75736d;
+  --line: #e5e3dc;
+  --accent: #d9652f;
+  --accent-ink: #a8441d;
+  --moss: #3f5a3a;
+  --moss-soft: #e6eedf;
   --focus: #2b59c3;
 
-  --f-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --f-display: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-text: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --r-1: 8px; --r-2: 14px; --r-3: 22px; --r-pill: 999px;
+  --r-1: 8px; --r-2: 12px; --r-3: 18px; --r-pill: 999px;
   --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem; --s-9: 7rem;
-  --wrap: 1120px;
+  --wrap: 1080px;
   --measure: 66ch;
-  --shadow: 0 1px 0 rgba(27, 26, 23, .04), 0 10px 30px -18px rgba(27, 26, 23, .25);
+  --shadow: 0 1px 2px rgba(20, 20, 19, .04);
   color-scheme: light;
 }
 
@@ -40,10 +41,10 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: var(--accent); color: #fff; }
 
-h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 520; line-height: 1.12; letter-spacing: -.015em; margin: 0 0 var(--s-4); text-wrap: balance; font-variation-settings: 'SOFT' 50, 'WONK' 0; }
-h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); letter-spacing: -.03em; font-weight: 480; }
-h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
-h3 { font-size: clamp(1.2rem, 1.8vw, 1.45rem); }
+h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1.12; letter-spacing: -.025em; margin: 0 0 var(--s-4); text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.9rem); letter-spacing: -.04em; line-height: 1.04; }
+h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); letter-spacing: -.03em; }
+h3 { font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
 p { margin: 0 0 var(--s-4); text-wrap: pretty; }
 ul, ol { padding-left: 1.2em; margin: 0 0 var(--s-4); }
 li + li { margin-top: .35em; }
@@ -58,13 +59,13 @@ code { font-family: var(--f-mono); font-size: .9em; background: var(--paper-2); 
 .muted { color: var(--ink-2); }
 .faint { color: var(--ink-3); }
 .kicker { font: 600 .78rem/1.2 var(--f-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--s-4); display: inline-flex; align-items: center; gap: .6em; }
-.kicker::before { content: ''; width: .55em; height: .55em; border-radius: 50%; background: var(--accent); }
+.kicker::before { content: none; }
 .lead { font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
 .answer { font-size: 1.15rem; line-height: 1.6; max-width: var(--measure); }
 .prose { max-width: var(--measure); }
 .prose h2 { margin-top: var(--s-7); }
 .prose h3 { margin-top: var(--s-6); }
-.jp { font-family: var(--f-display); color: var(--ink-3); letter-spacing: .05em; }
+.jp { color: var(--ink-3); letter-spacing: .05em; }
 
 .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 99; border-radius: 0 0 8px 0; }
 .skip:focus { left: 0; }
@@ -96,7 +97,7 @@ code { font-family: var(--f-mono); font-size: .9em; background: var(--paper-2); 
 .faq details { border-bottom: 1px solid var(--line); padding: var(--s-4) 0; }
 .faq summary { cursor: pointer; font: 600 1.08rem/1.4 var(--f-text); list-style: none; display: flex; justify-content: space-between; gap: var(--s-4); }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; font-family: var(--f-display); font-size: 1.4rem; line-height: 1; color: var(--ink-3); transition: transform .2s; }
+.faq summary::after { content: '+'; font-weight: 400; font-size: 1.4rem; line-height: 1; color: var(--ink-3); transition: transform .2s; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin: var(--s-3) 0 0; color: var(--ink-2); max-width: var(--measure); }
 

@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { allPages, ogSlug } from '@/lib/routes';
 import { ogImage, type OgInput } from '@/lib/og';
+import { products } from '@/data/products';
 
 /** One 1200×630 share image per indexable page: /og/home.png, /og/about.png, /og/products/cycler.png, /og/journal/<id>.png. */
 export async function getStaticPaths() {
@@ -11,6 +12,7 @@ export async function getStaticPaths() {
       title: p.path === '/' ? 'Products for a calmer life' : p.title.replace(/\s*[|—]\s*Kunj Company$/, ''),
       kicker: p.kicker,
       color: p.color,
+      icon: products.find((x) => p.path.startsWith(`/products/${x.slug}/`))?.icon,
     } satisfies OgInput,
   }));
 }

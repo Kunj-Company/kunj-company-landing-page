@@ -1,6 +1,5 @@
 ---
 import '@/styles/global.css';
-import display from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
 import text from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import { site, abs } from '@/data/site';
 import Header from '@/components/Header.astro';
@@ -26,7 +25,6 @@ const canonical = abs(path);
 const fullTitle = path === '/' || title.includes(site.name) ? title : `${title} | ${site.name}`;
 const og = abs(ogImage ?? `/og${path === '/' ? '/home' : path.replace(/\/$/, '')}.png`);
 const fontFaces = `
-@font-face{font-family:'Fraunces Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${display}) format('woff2-variations')}
 @font-face{font-family:'Hanken Grotesk Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${text}) format('woff2-variations')}`;
 ---
 <!doctype html>
@@ -70,7 +68,6 @@ const fontFaces = `
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     {!noindex && <link rel="alternate" type="text/markdown" href={abs(`${path}index.md`)} />}
 
-    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={text} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontFaces}></style>
     {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}

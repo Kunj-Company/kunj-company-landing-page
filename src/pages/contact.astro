@@ -50,7 +50,7 @@ const schema = graph(
         {site.email
           ? <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> for support, press, ideas or partnerships.</p>
           : <p>A public email address for support, press, ideas and partnerships is coming soon. Until then, the <a href={github.org}>Kunj Company GitHub organisation</a> is the best place to reach the studio.</p>}
-        <p>You can also find the founder, {site.founder.name}, on his <a href={site.founder.url} rel="noopener">personal website</a>.</p>
+        <p>You can also find the founder, {site.founder.name}, on the founder’s <a href={site.founder.url} rel="noopener">personal website</a>.</p>
         {socials.length > 0 && <p>Elsewhere: {socials.map((s, i) => <>{i > 0 && ' · '}<a href={s.href} rel="me noopener">{s.label}</a></>)}</p>}
       </section>
 

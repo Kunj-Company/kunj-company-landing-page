@@ -73,7 +73,7 @@ const schema = graph(
 
     <section aria-labelledby="bio-h">
       <h2 id="bio-h">Who is the founder?</h2>
-      <p>{site.founder.name} ({site.founder.alias}) is the founder, designer and developer of Kunj Company. He lives in {site.location.locality}, {site.location.region}, and designs, builds and supports every Kunj Company product himself. He started the studio in {site.foundingYear} to make software that is humane, private by default and inexpensive.</p>
+      <p>{site.founder.name} ({site.founder.alias}) is the founder, designer and developer of Kunj Company. Based in {site.location.locality}, {site.location.region}, {site.founder.name} designs, builds and supports every Kunj Company product, and started the studio in {site.foundingYear} to make software that is humane, private by default and inexpensive.</p>
       <p>Profiles: {site.founder.sameAs.map((u, i) => <>{i > 0 && ' · '}<a href={u} rel="noopener">{u.replace(/^https:\/\/(www\.)?/, '')}</a></>)}. A founder photo is not available yet.</p>
     </section>
 

@@ -11,7 +11,7 @@ import type { QA } from '@/data/products';
 
 const m = page('/about/');
 const trail = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }];
-const answer = `Kunj Company is the studio of ${site.founder.name}, a designer and developer in ${site.location.locality}, ${site.location.region}. He started it in ${site.foundingYear} to make small, humane software that is private by default and inexpensive compared to the industry. He designs, builds and supports every product himself, including Cycler, LMusic and Yuyu.`;
+const answer = `Kunj Company is the studio of ${site.founder.name}, a designer and developer in ${site.location.locality}, ${site.location.region}. Started in ${site.foundingYear} to make small, humane software that is private by default and inexpensive compared to the industry, the studio is run by one person who designs, builds and supports every product, including Cycler, LMusic and Yuyu.`;
 
 const profileLabel = (u: string) => {
   const h = new URL(u).hostname.replace(/^www\./, '');
@@ -35,7 +35,7 @@ const facts = [
 ];
 
 const faqs: QA[] = [
-  { q: 'Who founded Kunj Company?', a: `${site.founder.name}, also known online as ${site.founder.alias}. He is the studio’s ${site.founder.role.toLowerCase()}.` },
+  { q: 'Who founded Kunj Company?', a: `${site.founder.name}, also known online as ${site.founder.alias}. ${site.founder.name} is the studio’s ${site.founder.role.toLowerCase()}.` },
   { q: 'Where is Kunj Company based?', a: `${site.location.locality}, ${site.location.region}, ${site.location.country}. The apps are made for people anywhere in the world.` },
   { q: 'When was Kunj Company founded?', a: `In ${site.foundingYear}.` },
   { q: 'Is Kunj Company a team?', a: 'No. It is one person, who designs, builds and supports every product.' },
@@ -61,14 +61,14 @@ const schema = graph(
     <div class="prose">
       <h2>How did the Kunj Company studio start?</h2>
       <p>{site.founder.name} started Kunj Company in {site.foundingYear} in {site.location.locality}. The idea was simple: publish small, quiet apps under one name, apps that work without ads, without an account and without a big monthly bill.</p>
-      <p>In his words, the goal is “a product studio which makes products for calmer life … really inexpensive compared to what the industry actually offers, and … more humane.”</p>
+      <p>In the founder’s words, the goal is “a product studio which makes products for calmer life … really inexpensive compared to what the industry actually offers, and … more humane.”</p>
 
       <h2>What does the name mean?</h2>
       <p>The word <em>kunj</em> means small: small products that make your life easier and calmer. Each product is meant to do one job well and then step aside. The <a href="/manifesto/">manifesto</a> spells out the rules that follow from that.</p>
 
       <h2 id="founder">Who is Abhiram N J?</h2>
-      <p>{site.founder.name}, known online as {site.founder.alias}, is the founder, designer and developer behind Kunj Company. He lives in {site.location.locality}, {site.location.region}, and works on every part of each product himself: the idea, the design, the code, the websites and the replies to bug reports.</p>
-      <p>Find him elsewhere:</p>
+      <p>{site.founder.name}, known online as {site.founder.alias}, is the founder, designer and developer behind Kunj Company. Based in {site.location.locality}, {site.location.region}, {site.founder.name} works on every part of each product: the idea, the design, the code, the websites and the replies to bug reports.</p>
+      <p>Find {site.founder.name} elsewhere:</p>
       <ul class="profiles">
         {site.founder.sameAs.map((u) => <li><a href={u} rel="me noopener">{profileLabel(u)}</a></li>)}
       </ul>
