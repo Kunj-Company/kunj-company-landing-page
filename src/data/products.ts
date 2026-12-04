@@ -180,15 +180,15 @@ export const products: Product[] = [
     licence: 'MIT',
     cost: 'Free',
     version: '1.5.3 (3 December 2026)',
-    // The website https://lmusic.kunj.company is built and deployed on Vercel but had no DNS record on
-    // 4 December 2026. Add `site` and a Website link back once it resolves.
+    site: 'https://lmusic.kunj.company',
     links: [
+      { label: 'Website', href: 'https://lmusic.kunj.company' },
       { label: 'Download (GitHub releases)', href: 'https://github.com/Kunj-Company/LMusic-player/releases/latest' },
       { label: 'Source code', href: 'https://github.com/Kunj-Company/LMusic-player' },
     ],
-    cta: { label: 'Download LMusic from GitHub', href: 'https://github.com/Kunj-Company/LMusic-player/releases/latest' },
-    cta2: { label: 'LMusic source code', href: 'https://github.com/Kunj-Company/LMusic-player' },
-    website: { label: 'Releases on GitHub (website coming soon)', href: 'https://github.com/Kunj-Company/LMusic-player/releases/latest' },
+    cta: { label: 'Get LMusic at lmusic.kunj.company', href: 'https://lmusic.kunj.company' },
+    cta2: { label: 'Download from GitHub', href: 'https://github.com/Kunj-Company/LMusic-player/releases/latest' },
+    website: { label: 'lmusic.kunj.company', href: 'https://lmusic.kunj.company' },
     source: { label: 'github.com/Kunj-Company/LMusic-player', href: 'https://github.com/Kunj-Company/LMusic-player' },
     madeBy: 'Abhiram N J, building on PixelPlayer',
     publishedBy: 'Kunj Company',
