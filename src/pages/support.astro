@@ -3,7 +3,6 @@ import Base from '@/layouts/Base.astro';
 import PageHead from '@/components/PageHead.astro';
 import Faq from '@/components/Faq.astro';
 import Newsletter from '@/components/studio/Newsletter.astro';
-import Pebbles from '@/components/studio/Pebbles.astro';
 import { page } from '@/data/pages';
 import { site } from '@/data/site';
 import { github } from '@/components/studio/content';
@@ -41,7 +40,6 @@ const schema = graph(
         </div>
         <p class="faint small">You’ll leave kunj.company for buymeacoffee.com, which has its own privacy policy.</p>
       </div>
-      <div class="coffee__art"><Pebbles seed={23} count={22} /></div>
     </section>
 
     <section class="nl-block" id="newsletter" aria-labelledby="newsletter-h">
@@ -81,12 +79,11 @@ const schema = graph(
 
 <style>
   .support > section { margin-bottom: var(--s-8); }
-  .coffee { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-6); align-items: center; padding: clamp(2rem, 5vw, 3.5rem); }
-  .coffee__art { max-width: 240px; justify-self: center; width: 100%; }
+  .coffee { display: grid; grid-template-columns: 1fr; gap: var(--s-6); align-items: center; padding: clamp(2rem, 5vw, 3.5rem); }
   .nl-block { max-width: 640px; }
   .ways { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s-4); }
   .ways li { margin: 0; padding: var(--s-5); }
   .ways h3 { font-size: 1.2rem; }
   .ways p { margin: 0; color: var(--ink-2); }
-  @media (max-width: 720px) { .coffee { grid-template-columns: 1fr; } .coffee__art { order: -1; max-width: 160px; justify-self: start; } }
+
 </style>
