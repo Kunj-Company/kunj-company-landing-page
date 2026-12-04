@@ -10,7 +10,7 @@ import type { QA } from '@/data/products';
 const m = page('/manifesto/');
 const trail = [{ name: 'Home', path: '/' }, { name: 'Manifesto', path: '/manifesto/' }];
 const answer =
-  'Kunj Company makes software that asks for less: less attention, less data, less money. Every app follows the same rules. There are no ads and no data sales, most apps need no account, data stays on your device by default, the code is open where possible, and every app says plainly what leaves your phone.';
+  'Kunj Company makes software that asks for less: less attention, less data, less money. Every app follows the same rules. There are no ads and no data sales, most apps need no account, data stays on your device by default, prices stay low, and every app says plainly what leaves your phone.';
 
 const rules = [
   'No ads, in any app, in any corner.',
@@ -18,7 +18,6 @@ const rules = [
   'No account unless the product truly cannot work without one.',
   'Your data lives on your device first.',
   'Anything that leaves your device is listed, in plain words.',
-  'Open source wherever we can manage it.',
   'Prices that are fair and well below what the industry asks.',
   'No dark patterns: nothing built to guilt you into coming back.',
   'Plain words, short sentences, and never a claim bigger than the code.',
@@ -27,7 +26,7 @@ const rules = [
 const faqs: QA[] = [
   { q: 'What is calm software?', a: 'Software that does its job and then gets out of your way. It does not compete for your attention, and it does not ask for more data than the job needs.' },
   { q: 'Why don’t Kunj Company apps need accounts?', a: 'Because your data stays on your device, there is usually nothing to log in to. An account is only added when a product cannot work without one.' },
-  { q: 'Why open source?', a: 'So anyone can check what an app actually does. Cycler and LMusic are MIT licensed, and the Yuyu Android app is public on GitHub.' },
+  { q: 'Why keep data on the device?', a: 'Because it is yours. When your data stays on your phone, there is nothing for us to lose, leak or sell, and nothing for you to log in to.' },
   { q: 'How do the apps pay for themselves without ads?', a: `Through fair prices set per product and optional donations on ${site.donate.label}. There is no advertising and no data to sell.` },
   { q: 'Will these rules change?', a: 'They apply to every product the studio makes. If something ever has to change, it will be written down here and in the journal first.' },
 ];
@@ -51,32 +50,27 @@ const schema = graph(
 
     <div class="prose">
       <h2>Why make software at all?</h2>
-      <p>I started Kunj Company in {site.foundingYear} because most apps I used felt loud. They wanted my email before they showed me anything. They sent notifications I never asked for. They counted my days, ranked me against strangers and sold the result to someone I would never meet.</p>
-      <p>I wanted the opposite. Small tools that do one job well. Tools you open, use and close, and then forget about until you need them again. That is what I mean by calm.</p>
-      <p>The word <em>kunj</em> means small. Small products that make your life easier and calmer. That is the whole idea, and the name keeps me honest about it.</p>
+      <p>We started Kunj Company in {site.foundingYear} because so many apps feel loud. They want your email before they show you anything. They send notifications you never asked for. They count your days, rank you against strangers and sell the result to someone you will never meet.</p>
+      <p>We wanted the opposite. Small tools that do one job well. Tools you open, use and close, and then forget about until you need them again. That is what we mean by calm.</p>
+      <p>The word <em>kunj</em> means small. Small products that make your life easier and calmer. That is the whole idea, and the name keeps us honest about it.</p>
 
       <h2>What does calm software mean in practice?</h2>
       <p>It means the app is quiet. Cycler records your ride with the screen off, so your phone can stay in your pocket. LMusic plays the music already on your phone, and its Spaces are for focus and sleep, not for keeping you scrolling.</p>
-      <p>It means no ads. An ad is someone else's message, placed in the middle of your task. Once an app depends on ad money, every decision bends toward keeping you inside it longer. I would rather not start down that road.</p>
+      <p>It means no ads. An ad is someone else's message, placed in the middle of your task. Once an app depends on ad money, every decision bends toward keeping you inside it longer. We would rather not start down that road.</p>
       <p>It means no guilt. The apps are not built to nag you back. If you skip a ride or a week of planning, that is your business. Life is not a game to win.</p>
 
       <h2>Why keep data on your device?</h2>
-      <p>Because it is yours. Your rides, your music library, your money: none of it needs to sit on my servers for the app to work. When the data stays on your phone, there is nothing for me to lose, leak or sell, and nothing for you to log in to.</p>
-      <p>That is also why most of our apps need no account. Where something does have to leave your device, the app says what and why. Cycler, for example, offers anonymous weekly stats, and you can turn them off. LMusic has no analytics at all. I would rather tell you exactly what happens than promise you nothing happens.</p>
-
-      <h2>Why open source?</h2>
-      <p>Trust should not depend on taking my word for it. Cycler and LMusic are MIT licensed. The Yuyu Android app is on GitHub. Anyone can read the code, build it, or fork it if I ever stop.</p>
-      <p>Not every product is open yet. Where one isn't, I will say so plainly, and the same privacy rules still apply.</p>
+      <p>Because it is yours. Your rides, your music library, your money: none of it needs to sit on our servers for the app to work. When the data stays on your phone, there is nothing for us to lose, leak or sell, and nothing for you to log in to.</p>
+      <p>That is also why most of our apps need no account. Where something does have to leave your device, the app says what and why. Cycler, for example, offers anonymous weekly stats, and you can turn them off. LMusic has no analytics at all. We would rather tell you exactly what happens than promise you nothing happens.</p>
 
       <h2>Why keep prices low?</h2>
       <p>Good tools should not cost a fortune. Each product sets its own price, and the aim is always the same: inexpensive compared to what the industry asks, without burning a hole in your pocket.</p>
       <p>The studio is kept going by those prices and by people who choose to <a href="/support/">support the work</a> with a coffee. There is no ad money and no data to sell, so the only way to keep going is to be worth paying for.</p>
 
-      <h2>What I won't promise</h2>
-      <p>I won't promise features I haven't built, or privacy the code doesn't deliver. If an app sends something, it is written down. If a product needs an account, I will explain why. If I get something wrong, I will fix it and say so in the <a href="/journal/">journal</a>.</p>
-      <p>Kunj Company is one person in Kochi, Kerala. That is small on purpose. It keeps the products small, the promises small, and the attention on getting the details right.</p>
-      <p>If that sounds like the kind of software you want, start with <a href="/products/">the products</a>, or read <a href="/about/">who makes them</a>.</p>
-      <p class="sign">— {site.founder.name}, founder</p>
+      <h2>What won't we promise?</h2>
+      <p>We won't promise features we haven't built, or privacy the code doesn't deliver. If an app sends something, it is written down. If a product needs an account, we will explain why. If we get something wrong, we will fix it and say so in the <a href="/journal/">journal</a>.</p>
+      <p>Kunj Company keeps things small on purpose. Small products mean small promises, and the attention on getting the details right.</p>
+      <p>If that sounds like the kind of software you want, start with <a href="/products/">the products</a>, or read <a href="/about/">about the studio</a>.</p>
     </div>
   </div>
 
@@ -91,5 +85,4 @@ const schema = graph(
   .rules { counter-reset: rule; list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
   .rules li { counter-increment: rule; display: grid; grid-template-columns: 3rem 1fr; gap: var(--s-3); align-items: baseline; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); margin: 0; font: 420 clamp(1.15rem, 2vw, 1.4rem)/1.35 var(--f-display); }
   .rules li::before { content: counter(rule, decimal-leading-zero); font: 600 .85rem/1 var(--f-text); color: var(--accent-ink); letter-spacing: .08em; }
-  .sign { font-family: var(--f-display); font-style: italic; color: var(--ink-2); margin-top: var(--s-6); }
 </style>

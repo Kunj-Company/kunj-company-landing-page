@@ -27,11 +27,11 @@ const anchor: Record<string, string> = {
 <Base path="/" title={m.title} description={m.description} schema={schema}>
   <section class="hero wrap" aria-labelledby="hero-h">
     <div class="hero__text">
-      <p class="kicker">Independent product studio · {site.location.locality}, {site.location.country}</p>
+      <p class="kicker">A product studio from {site.location.region}</p>
       <h1 id="hero-h">Small products for a calmer life</h1>
       <p class="answer lead">{canonical}</p>
       <p class="hero__sub muted">
-        Founded in {site.foundingYear} by {site.founder.name}. Live today:
+        Founded in {site.foundingYear}. Live today:
         {live.map((p, i) => <>{i > 0 && (i === live.length - 1 ? ' and ' : ', ')}<a href={`/products/${p.slug}/`}>{anchor[p.slug] ?? p.name}</a></>)}.
       </p>
       <div class="btn-row">
@@ -116,19 +116,14 @@ const anchor: Record<string, string> = {
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="founder-h">
-    <figure class="note card reveal">
-      <p class="kicker">A note from the founder</p>
-      <h2 id="founder-h" class="visually-hidden">Who makes Kunj Company apps?</h2>
-      <blockquote>
-        <p>“A product studio which makes products for calmer life … really inexpensive compared to what the industry actually offers, and … more humane.”</p>
-      </blockquote>
-      <figcaption>
-        <span class="note__name">{site.founder.name}</span>
-        <span class="faint">{site.founder.role}, {site.location.locality}</span>
-      </figcaption>
-      <p class="note__more"><a href="/about/">Who makes this, and why →</a></p>
-    </figure>
+  <section class="section wrap" aria-labelledby="note-h">
+    <div class="note card reveal">
+      <p class="kicker">A note from the studio</p>
+      <h2 id="note-h" class="visually-hidden">How does Kunj Company make its apps?</h2>
+      <p class="note__lead">We make products for a calmer life. They should be humane, quiet and really inexpensive compared to what the industry asks.</p>
+      <p class="muted">There is no ad money and no data to sell. Fair prices and the odd coffee from people who like the apps keep the studio going.</p>
+      <p class="note__more"><a href="/about/">How the studio works, and why →</a></p>
+    </div>
   </section>
 
   {posts.length > 0 && (
@@ -202,10 +197,7 @@ const anchor: Record<string, string> = {
   .meaning__gloss { font: 500 .95rem/1 var(--f-mono); color: var(--ink-3); letter-spacing: .2em; margin-top: var(--s-3); }
 
   .note { max-width: 820px; margin-inline: auto; padding: clamp(2rem, 5vw, 3.5rem); }
-  .note blockquote { margin: 0 0 var(--s-5); }
-  .note blockquote p { font: 500 clamp(1.3rem, 2.4vw, 1.75rem)/1.4 var(--f-display); letter-spacing: -.02em; color: var(--ink); margin: 0; }
-  .note figcaption { display: flex; flex-direction: column; gap: .15rem; }
-  .note__name { font-weight: 600; }
+  .note__lead { font: 500 clamp(1.3rem, 2.4vw, 1.75rem)/1.4 var(--f-display); letter-spacing: -.02em; color: var(--ink); margin: 0 0 var(--s-4); }
   .note__more { margin: var(--s-5) 0 0; font-weight: 600; }
 
   @media (max-width: 860px) {

@@ -14,7 +14,7 @@ Open [Cycler](/products/cycler/) for the first time and you can start a ride. Op
 
 Local-first means your data lives on your device first. The app reads and writes to storage on your phone, not to a server somewhere that your phone then has to talk to.
 
-An account exists to answer one question: whose data is this, on our server? If your data isn't on my server, the question goes away. So does the sign-up screen, the password reset email and the risk of a breach leaking your history.
+An account exists to answer one question: whose data is this, on our server? If your data isn't on our server, the question goes away. So does the sign-up screen, the password reset email and the risk of a breach leaking your history.
 
 ## How does that work in Cycler?
 
@@ -22,7 +22,7 @@ Cycler records rides on the phone, with the screen off. Routes, rides, photos an
 
 When you want your rides somewhere else, you move them yourself. Cycler exports FIT, TCX and GPX files and can write to Health Connect. You choose where your rides go. Nothing is uploaded by default.
 
-There is one thing Cycler can send: optional, anonymous weekly stats, which you can turn off. I'd rather tell you that plainly than pretend the app never touches the network.
+There is one thing Cycler can send: optional, anonymous weekly stats, which you can turn off. We'd rather tell you that plainly than pretend the app never touches the network.
 
 ## How does that work in LMusic?
 
@@ -42,14 +42,14 @@ Yes, and it's worth being honest about them.
 
 **If you lose your phone, your data can go with it.** There's no server copy to restore from. That's why export matters. Cycler exports standard files, and finCrow is being built with encrypted backups. Make a backup now and then.
 
-**Syncing between devices is harder.** A server makes sync easy. Without one, moving data between devices is more deliberate. For now, that's a cost I think is worth paying.
+**Syncing between devices is harder.** A server makes sync easy. Without one, moving data between devices is more deliberate. For now, that's a cost we think is worth paying.
 
-**Not every product can be local-first.** [Yuyu](/products/yuyu/) is a platform for running community events, which is shared by nature: organisers and attendees need to see the same event. It runs on a server. You can self-host it, and then the data stays on your server rather than mine.
+**Not every product can be local-first.** [Yuyu](/products/yuyu/) is a platform for running community events, which is shared by nature: organisers and attendees need to see the same event. It runs on a server. You can self-host it, and then the data stays on your server rather than ours.
 
 ## Why does this matter?
 
-Because you shouldn't have to trust me. With no account and no server copy, there's very little I could do with your data even if I wanted to. And because Cycler and LMusic are open source under the MIT licence, you don't have to take my word for any of this. You can read the code.
+Because you shouldn't have to trust us. With no account and no server copy, there's very little we could do with your data even if we wanted to. Your rides, your music and your money log stay with you.
 
 It's also calmer. No sign-up wall between you and the thing you came to do. No "we've updated our terms" emails. You open the app, use it and put your phone away.
 
-If you want the longer version of why the studio works this way, the [manifesto](/manifesto/) covers it. And if you spot an app doing something this post doesn't describe, please [tell me](/contact/). That's a bug, and I'll fix it.
+If you want the longer version of why the studio works this way, the [manifesto](/manifesto/) covers it. And if you spot an app doing something this post doesn't describe, please [tell us](/contact/). That's a bug, and we'll fix it.

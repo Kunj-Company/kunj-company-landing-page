@@ -12,35 +12,40 @@ import type { QA } from '@/data/products';
 
 const m = page('/press/');
 const trail = [{ name: 'Home', path: '/' }, { name: 'Press kit', path: '/press/' }];
-const answer = `Writing about Kunj Company? This page has the one-line description, a longer boilerplate, key facts, a short bio of founder ${site.founder.name}, a summary of each product and the current logo files. Everything here is free to use in coverage, and no permission is needed.`;
+const answer = `Writing about Kunj Company? This page has the one-line description, a longer boilerplate, key facts, a summary of each product and the current logo files. Everything here is free to use in coverage, and no permission is needed.`;
 
-const short = 'One-person indie studio in Kochi, India. Small, privacy-first apps for a calmer life. No ads, no accounts.';
+const short = 'A product studio from Kerala making small, calm apps for a calmer life. No ads, no tracking, no account needed.';
 
 const facts = [
   { label: 'Name', value: `${site.name} (always written in full)` },
   { label: 'Tagline', value: site.tagline },
-  { label: 'Type', value: 'Independent product studio, not a registered company' },
-  { label: 'Founder', value: site.founder.name, href: '/about/#founder' },
-  { label: 'Based in', value: `${site.location.locality}, ${site.location.region}, ${site.location.country}` },
+  { label: 'Type', value: `Independent product studio from ${site.location.region}` },
   { label: 'Founded', value: String(site.foundingYear) },
-  { label: 'Team', value: 'One person' },
+  { label: 'Meaning of the name', value: site.meaning },
   { label: 'Live products', value: live.map((p) => p.name).join(', ') },
   { label: 'Coming soon', value: upcoming.map((p) => p.name).join(', ') },
   { label: 'Business model', value: 'Fair prices set per product, plus optional donations. No ads, no data sales.' },
-  { label: 'Open source', value: 'Cycler and LMusic (MIT); the Yuyu Android app is public on GitHub' },
   { label: 'Website', value: 'kunj.company', href: '/' },
-  { label: 'GitHub', value: 'github.com/Kunj-Company', href: site.social.github },
 ];
 
+/** Press summaries, kept here so the kit stays plain and studio-wide. */
+const summary: Record<string, string> = {
+  cycler: 'Cycler is a private cycling app for Android. It records rides with the screen off, plans routes and loops, gives turn-by-turn directions and keeps every ride on your phone. No account, no ads.',
+  lmusic: 'LMusic is an offline-first music player for Android and Wear OS. It plays the music already on your phone, with an equalizer, synced lyrics, a tag editor, listening stats and Spaces for focus and sleep. No ads, no analytics.',
+  yuyu: 'Yuyu is a self-hostable platform for free community events: registration forms, waitlists, QR tickets, offline door check-in, certificates, and hackathon teams and judging.',
+  dotweek: 'Dotweek is a calm, black-and-white weekly planner. Each night you pick three tasks for tomorrow, and each week you review what happened. In development.',
+  fincrow: 'finCrow is an offline money tracker for Android. It reads bank SMS on the phone and drafts each transaction for you to approve. Nothing is uploaded. In development.',
+  quizzed: 'Quizzed runs live quizzes and word clouds that your audience joins with a QR code. Players only type a display name. In development.',
+};
+
 const credit: Record<string, string> = {
-  lmusic: 'LMusic is built on PixelPlayer, an open-source music player (MIT licence).',
-  yuyu: 'Built by Abhiram N J. The web platform is hosted on IdliStack (Tech4Good Community); the mobile apps are published by Kunj Company.',
+  yuyu: 'Yuyu’s web platform is hosted on IdliStack (Tech4Good Community); Kunj Company publishes its Android and iOS apps.',
 };
 
 const faqs: QA[] = [
   { q: 'How should I describe Kunj Company?', a: `Please use the one-line description: “${canonical}”` },
   { q: 'Can I use the logo and screenshots?', a: 'Yes, in coverage of Kunj Company and its products. Please don’t alter the logo or use it to suggest an endorsement.' },
-  { q: 'Who do I contact for press?', a: 'A press email address is coming soon. Until then, the contact page lists the ways to reach the founder directly.' },
+  { q: 'Who do I contact for press?', a: 'A press email address is coming soon. Until then, the contact page lists where to go for each product.' },
 ];
 
 const schema = graph(
@@ -61,8 +66,8 @@ const schema = graph(
       <blockquote class="copy"><p>{short}</p></blockquote>
       <h3>Longer boilerplate</h3>
       <blockquote class="copy">
-        <p>{site.name} is an independent product studio founded in {site.foundingYear} by {site.founder.name} in {site.location.locality}, {site.location.region}, {site.location.country}. The studio makes small, calm software: apps with no ads, no data sales and, in most cases, no account to create. Data stays on the user’s device by default, much of the code is open source, and each product is priced to stay inexpensive compared to the industry.</p>
-        <p>Live products include Cycler, a private cycling app for Android; LMusic, an offline-first music player for Android and Wear OS; and Yuyu, a self-hostable platform for free community events. Dotweek, finCrow and Quizzed are in development. {site.legal}</p>
+        <p>{site.name} is an independent product studio from {site.location.region}, founded in {site.foundingYear}. The name means small: small products that make your life easier and calmer. The studio makes calm software: apps with no ads, no tracking and, in most cases, no account to create. Data stays on the user’s device by default, and each product is priced to stay inexpensive compared to the industry.</p>
+        <p>Live products include Cycler, a private cycling app for Android; LMusic, an offline-first music player for Android and Wear OS; and Yuyu, a self-hostable platform for free community events. Dotweek, finCrow and Quizzed are in development.</p>
       </blockquote>
     </section>
 
@@ -71,20 +76,14 @@ const schema = graph(
       <Facts rows={facts} caption="Kunj Company key facts" />
     </section>
 
-    <section aria-labelledby="bio-h">
-      <h2 id="bio-h">Who is the founder?</h2>
-      <p>{site.founder.name} ({site.founder.alias}) is the founder, designer and developer of Kunj Company. Based in {site.location.locality}, {site.location.region}, {site.founder.name} designs, builds and supports every Kunj Company product, and started the studio in {site.foundingYear} to make software that is humane, private by default and inexpensive.</p>
-      <p>Profiles: {site.founder.sameAs.map((u, i) => <>{i > 0 && ' · '}<a href={u} rel="noopener">{u.replace(/^https:\/\/(www\.)?/, '')}</a></>)}. A founder photo is not available yet.</p>
-    </section>
-
     <section aria-labelledby="products-h">
       <h2 id="products-h">What products does Kunj Company make?</h2>
       <ul class="plist">
         {products.map((p) => (
           <li style={`--pc:${p.color}`}>
             <h3><a href={`/products/${p.slug}/`}>{p.name}</a> <span class="pill">{statusLabel[p.status]}</span></h3>
-            <p>{p.answer}</p>
-            <p class="faint small">{p.platforms.join(' · ')}{p.licence ? ` · ${p.licence} licence` : ''}{p.site ? <> · <a href={p.site} rel="noopener">{p.site.replace(/^https:\/\//, '')}</a></> : ''}</p>
+            <p>{summary[p.slug] ?? p.tagline}</p>
+            <p class="faint small">{p.platforms.join(' · ')}{p.site ? <> · <a href={p.site} rel="noopener">{p.site.replace(/^https:\/\//, '')}</a></> : ''}</p>
             {credit[p.slug] && <p class="faint small">{credit[p.slug]}</p>}
           </li>
         ))}
@@ -103,7 +102,7 @@ const schema = graph(
 
     <section aria-labelledby="contact-h">
       <h2 id="contact-h">How do I contact the studio for a story?</h2>
-      <p>A press email address is coming soon. Until then, the <a href="/contact/">contact page</a> lists the ways to reach {site.founder.name} directly. For background, read <a href="/about/">about Kunj Company</a> and <a href="/manifesto/">the principles behind the apps</a>.</p>
+      <p>A press email address is coming soon. Until then, the <a href="/contact/">contact page</a> lists where to go for each product. For background, read <a href="/about/">about Kunj Company</a> and <a href="/manifesto/">the principles behind the apps</a>.</p>
     </section>
   </div>
 

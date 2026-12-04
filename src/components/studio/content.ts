@@ -16,35 +16,33 @@ export const principles: Principle[] = [
   { n: '03', title: 'No account needed', text: 'Most of our apps open straight to the job. No sign-up wall, no email address, no password to forget.' },
   { n: '04', title: 'Local-first', text: 'Your rides, your music library, your money log: they live on your device by default, not on our servers.' },
   { n: '05', title: 'Fair prices', text: 'Inexpensive compared to the industry, without burning a hole in your pocket. Each product sets its own price on its own site.' },
-  { n: '06', title: 'Open source where we can', text: 'The code for Cycler, LMusic and the Yuyu Android app is public on GitHub. Anyone can check what it does.' },
+  { n: '06', title: 'No dark patterns', text: 'Nothing is built to guilt you into coming back. No nagging, no tricks to keep you scrolling. You open the app, use it and close it.' },
 ];
 
-export const github = {
-  org: site.social.github,
-  issues: [
-    { name: 'Cycler', href: 'https://github.com/Kunj-Company/cycler/issues' },
-    { name: 'LMusic', href: 'https://github.com/Kunj-Company/LMusic-player/issues' },
-    { name: 'Yuyu for Android', href: 'https://github.com/Kunj-Company/yuyu-android/issues' },
-  ],
-};
+/** Where to get help with each live product until a studio email address exists. */
+export const productSites = [
+  { name: 'Cycler', href: 'https://cycler.kunj.company' },
+  { name: 'LMusic', href: 'https://lmusic.kunj.company' },
+  { name: 'Yuyu', href: 'https://yuyu.idliapps.com' },
+];
 
 export const homeFaqs: QA[] = [
   { q: 'What is Kunj Company?', a: canonical },
   {
     q: 'Who makes Kunj Company apps?',
-    a: 'Abhiram N J designs, builds and supports them alone, from Kochi, Kerala. Yuyu is also built by Abhiram N J: its web platform is hosted on IdliStack (Tech4Good Community) and its mobile apps are published by Kunj Company.',
+    a: 'Kunj Company makes them, as a product studio from Kerala. Yuyu’s web platform is hosted on IdliStack (Tech4Good Community); Kunj Company publishes its Android and iOS apps.',
   },
   {
     q: 'How much do Kunj Company apps cost?',
-    a: 'Each product sets its own price, shown on that product’s own website. The aim is always the same: inexpensive compared to the industry, without burning a hole in your pocket. Several apps are open source.',
+    a: 'Each product sets its own price, shown on that product’s own website. The aim is always the same: inexpensive compared to the industry, without burning a hole in your pocket. Some apps are free.',
   },
   {
     q: 'Do Kunj Company apps collect my data?',
     a: 'They show no ads and sell no data, and your data stays on your device by default. Anything an app does send is listed plainly. For example, Cycler offers optional anonymous weekly stats you can turn off, and LMusic has no analytics at all.',
   },
   {
-    q: 'Is Kunj Company a registered company?',
-    a: 'No. Kunj Company is an independent studio, not a registered company. The products are made by Abhiram N J and published under the Kunj Company name.',
+    q: 'Do I need an account to use Kunj Company apps?',
+    a: 'Usually not. Most of the apps open straight to the job, with no sign-up, no email address and no password. An account is only added when a product cannot work without one.',
   },
   {
     q: 'How is Kunj Company funded?',
@@ -61,13 +59,13 @@ export const faqGroups: { id: string; heading: string; items: QA[] }[] = [
       homeFaqs[1],
       {
         q: 'Where is Kunj Company based, and when did it start?',
-        a: 'Kunj Company is based in Kochi, Kerala, India, and was founded in 2024. The apps are made for people anywhere in the world.',
+        a: 'Kunj Company is a product studio from Kerala, founded in 2024. The apps are made for people anywhere in the world.',
       },
-      homeFaqs[4],
       {
         q: 'What does the name Kunj Company mean?',
         a: 'The word kunj means small: small products that make your life easier and calmer. The name is a reminder to keep each product small and useful.',
       },
+      homeFaqs[5],
     ],
   },
   {
@@ -81,10 +79,6 @@ export const faqGroups: { id: string; heading: string; items: QA[] }[] = [
       {
         q: 'What is coming next?',
         a: 'Dotweek (a calm weekly planner), finCrow (an offline money tracker for Android) and Quizzed (live quizzes players join with a QR code). No launch dates have been announced. The newsletter will say when they are ready.',
-      },
-      {
-        q: 'Are Kunj Company apps open source?',
-        a: 'Mostly. Cycler and LMusic are MIT licensed, and the Yuyu Android app is public on GitHub. Each product page links to its source code where it is open.',
       },
       homeFaqs[2],
     ],
@@ -110,11 +104,11 @@ export const faqGroups: { id: string; heading: string; items: QA[] }[] = [
     items: [
       {
         q: 'How can I support Kunj Company?',
-        a: `Buy the studio a coffee on ${site.donate.label}, star the apps on GitHub, report bugs, or tell a friend who might like them. None of it is required: the apps work the same either way.`,
+        a: `Buy the studio a coffee on ${site.donate.label}, report bugs, or tell a friend who might like them. None of it is required: the apps work the same either way.`,
       },
       {
         q: 'How do I report a bug or get in touch?',
-        a: 'For bugs, open an issue on the app’s GitHub repository so everyone can follow the fix. A public email address is coming soon. Until then, the contact page lists every way to reach the studio.',
+        a: 'A public email address is coming soon. Until then, each product’s own website (cycler.kunj.company, lmusic.kunj.company and yuyu.idliapps.com) is the place to start, and the support page lists other ways to help.',
       },
     ],
   },

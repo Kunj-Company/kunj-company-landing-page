@@ -11,7 +11,7 @@ const m = page('/journal/');
 const posts = await getPosts();
 const trail = [{ name: 'Home', path: '/' }, { name: 'Journal', path: '/journal/' }];
 const answer =
-  'The journal is where Kunj Company writes down what changed and why. You will find release notes for Cycler, LMusic and Yuyu, progress on Dotweek, finCrow and Quizzed, and short notes on building private, offline-first software as a one-person studio. The newest posts come first.';
+  'The journal is where Kunj Company writes down what changed and why. You will find release notes for Cycler, LMusic and Yuyu, progress on Dotweek, finCrow and Quizzed, and short notes on building private, offline-first software. The newest posts come first.';
 const schema = graph(
   webPage({ path: m.path, title: m.title, description: m.description, updated: m.updated, type: 'CollectionPage' }),
   breadcrumbs(trail),
@@ -29,13 +29,13 @@ const schema = graph(
 
     <section class="journal__about" aria-labelledby="journal-about-h">
       <h2 id="journal-about-h">What does the Kunj Company journal cover?</h2>
-      <p>Three kinds of notes, all written by the founder, Abhiram N J:</p>
+      <p>Three kinds of notes, all written by the studio:</p>
       <ul>
         <li><strong>Releases.</strong> What changed in <a href="/products/cycler/">Cycler</a>, <a href="/products/lmusic/">LMusic</a> and <a href="/products/yuyu/">Yuyu</a>, and when the coming products — <a href="/products/dotweek/">Dotweek</a>, <a href="/products/fincrow/">finCrow</a> and <a href="/products/quizzed/">Quizzed</a> — are ready.</li>
         <li><strong>Build notes.</strong> Design and engineering decisions: why an app works without an account, what stays on your device, and the trade-offs that came with it.</li>
         <li><strong>Short essays.</strong> What calm, humane and inexpensive software means in practice, following the <a href="/manifesto/">Kunj Company manifesto</a>.</li>
       </ul>
-      <p class="muted">Posts are dated and updated in place when facts change. Each app's full version history lives in its own GitHub releases.</p>
+      <p class="muted">Posts are dated and updated in place when facts change. Each app's full version history lives on its own website.</p>
     </section>
 
     <section class="journal__nl card" aria-labelledby="journal-nl-h">

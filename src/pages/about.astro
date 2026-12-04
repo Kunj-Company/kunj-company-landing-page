@@ -11,42 +11,30 @@ import type { QA } from '@/data/products';
 
 const m = page('/about/');
 const trail = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }];
-const answer = `Kunj Company is the studio of ${site.founder.name}, a designer and developer in ${site.location.locality}, ${site.location.region}. Started in ${site.foundingYear} to make small, humane software that is private by default and inexpensive compared to the industry, the studio is run by one person who designs, builds and supports every product, including Cycler, LMusic and Yuyu.`;
-
-const profileLabel = (u: string) => {
-  const h = new URL(u).hostname.replace(/^www\./, '');
-  if (h === 'github.com') return 'GitHub';
-  if (h === 'x.com') return 'X (Twitter)';
-  if (h === 'linkedin.com') return 'LinkedIn';
-  return h;
-};
+const answer = `Kunj Company is a product studio from ${site.location.region}, started in ${site.foundingYear}. We make small, calm and inexpensive apps, including Cycler, LMusic and Yuyu. They have no ads and no tracking, most need no account, and your data stays on your device by default.`;
 
 const facts = [
   { label: 'Name', value: site.name },
-  { label: 'What it is', value: 'An independent product studio (not a registered company)' },
-  { label: 'Founder', value: `${site.founder.name} (${site.founder.alias})`, href: site.founder.url },
-  { label: 'Based in', value: `${site.location.locality}, ${site.location.region}, ${site.location.country}` },
+  { label: 'What it is', value: `A product studio from ${site.location.region}` },
   { label: 'Founded', value: String(site.foundingYear) },
-  { label: 'Team size', value: 'One person' },
+  { label: 'Tagline', value: site.tagline },
   { label: 'Products available now', value: live.map((p) => p.name).join(', ') },
   { label: 'Products coming', value: upcoming.map((p) => p.name).join(', ') },
   { label: 'Funded by', value: `Fair product prices and donations on ${site.donate.label}` },
-  { label: 'Code', value: 'GitHub: Kunj-Company', href: site.social.github },
 ];
 
 const faqs: QA[] = [
-  { q: 'Who founded Kunj Company?', a: `${site.founder.name}, also known online as ${site.founder.alias}. ${site.founder.name} is the studio’s ${site.founder.role.toLowerCase()}.` },
-  { q: 'Where is Kunj Company based?', a: `${site.location.locality}, ${site.location.region}, ${site.location.country}. The apps are made for people anywhere in the world.` },
+  { q: 'What is Kunj Company?', a: `A product studio from ${site.location.region} that makes small, calm and inexpensive apps for a calmer life, with no ads, no tracking and no account needed.` },
+  { q: 'Where is Kunj Company from?', a: `${site.location.region}. The apps are made for people anywhere in the world.` },
   { q: 'When was Kunj Company founded?', a: `In ${site.foundingYear}.` },
-  { q: 'Is Kunj Company a team?', a: 'No. It is one person, who designs, builds and supports every product.' },
-  { q: 'Is Kunj Company a registered company?', a: site.legal },
+  { q: 'What does the name mean?', a: 'Kunj means small: small products that make your life easier and calmer.' },
+  { q: 'How does Kunj Company make money without ads?', a: `Each product sets its own fair, low price, and people who like the apps can donate on ${site.donate.label}. There is no ad money and no data to sell.` },
 ];
 
 const schema = graph(
   {
     ...webPage({ path: m.path, title: m.title, description: m.description, updated: m.updated, type: 'AboutPage' }),
     mainEntity: { '@id': ids.org },
-    mentions: [{ '@id': ids.founder }],
   },
   breadcrumbs(trail),
   faqPage(faqs, m.path),
@@ -59,38 +47,42 @@ const schema = graph(
     <Facts rows={facts} caption="Kunj Company at a glance" />
 
     <div class="prose">
-      <h2>How did the Kunj Company studio start?</h2>
-      <p>{site.founder.name} started Kunj Company in {site.foundingYear} in {site.location.locality}. The idea was simple: publish small, quiet apps under one name, apps that work without ads, without an account and without a big monthly bill.</p>
-      <p>In the founder’s words, the goal is “a product studio which makes products for calmer life … really inexpensive compared to what the industry actually offers, and … more humane.”</p>
+      <h2>What is Kunj Company?</h2>
+      <p>Kunj Company is a product studio from {site.location.region}. We started in {site.foundingYear} with a simple idea: publish small, quiet apps under one name. Apps that work without ads, without an account and without a big monthly bill.</p>
+      <p>Our tagline says it plainly: {site.tagline.toLowerCase()}. We want our products to be humane, and really inexpensive compared to what the industry asks.</p>
 
       <h2>What does the name mean?</h2>
       <p>The word <em>kunj</em> means small: small products that make your life easier and calmer. Each product is meant to do one job well and then step aside. The <a href="/manifesto/">manifesto</a> spells out the rules that follow from that.</p>
-
-      <h2 id="founder">Who is Abhiram N J?</h2>
-      <p>{site.founder.name}, known online as {site.founder.alias}, is the founder, designer and developer behind Kunj Company. Based in {site.location.locality}, {site.location.region}, {site.founder.name} works on every part of each product: the idea, the design, the code, the websites and the replies to bug reports.</p>
-      <p>Find {site.founder.name} elsewhere:</p>
-      <ul class="profiles">
-        {site.founder.sameAs.map((u) => <li><a href={u} rel="me noopener">{profileLabel(u)}</a></li>)}
-      </ul>
 
       <h2>What does Kunj Company make?</h2>
       <p>Three products are live today:</p>
       <ul>
         <li><a href="/products/cycler/">Cycler</a>, a private cycling app for Android that keeps every ride on your phone.</li>
-        <li><a href="/products/lmusic/">LMusic</a>, an offline-first music player for Android and Wear OS, built on the open-source PixelPlayer project (MIT).</li>
-        <li><a href="/products/yuyu/">Yuyu</a>, a self-hostable platform for free community events. Yuyu is built by {site.founder.name}; its web platform is hosted on IdliStack (Tech4Good Community), and its mobile apps are published by Kunj Company.</li>
+        <li><a href="/products/lmusic/">LMusic</a>, an offline-first music player for Android and Wear OS.</li>
+        <li><a href="/products/yuyu/">Yuyu</a>, a self-hostable platform for free community events. Yuyu’s web platform is hosted on IdliStack (Tech4Good Community); Kunj Company publishes its Android and iOS apps.</li>
       </ul>
       <p>Coming next: {upcoming.map((p, i) => <>{i > 0 && (i === upcoming.length - 1 ? ' and ' : ', ')}<a href={`/products/${p.slug}/`}>{p.name}</a></>)}. See <a href="/products/">all products</a>.</p>
 
-      <h2>How are the products made and paid for?</h2>
-      <p>By one person, in the open. Most of the code is public on <a href={site.social.github}>GitHub</a>, where releases are published and bugs are tracked as issues anyone can follow. You can see exactly how each open-source app works.</p>
-      <p>There are no ads and no data sales, so the studio is paid for in two ways. Each product sets its own fair price, kept inexpensive compared to the industry. And people who find the apps useful can <a href="/support/">support the studio</a> with a coffee on {site.donate.label}.</p>
+      <h2>How are the products made?</h2>
+      <p>Slowly and carefully. We start from one small job, like recording a ride or playing the music already on your phone, and build only what that job needs. Your data stays on your device by default. If an app sends anything off it, the app says what, in plain words.</p>
+      <p>We keep each product small on purpose. Small products mean small promises, and more attention on getting the details right.</p>
 
-      <h2>Is Kunj Company a registered company?</h2>
-      <p>No. {site.legal} The name is how the work is published, not a legal entity. If that changes, this page will say so.</p>
+      <h2>How is the studio paid for?</h2>
+      <p>There are no ads and no data sales, so the studio is paid for in two ways. Each product sets its own fair price, kept low compared to the industry, and some are free. And people who find the apps useful can <a href="/support/">support the studio</a> with a coffee on {site.donate.label}.</p>
+
+      <h2>What principles do the apps follow?</h2>
+      <ul>
+        <li>No ads, anywhere.</li>
+        <li>No tracking, no profiling and no data sales.</li>
+        <li>No account unless a product truly cannot work without one.</li>
+        <li>Local-first: your data stays on your device.</li>
+        <li>Fair, low prices.</li>
+        <li>No dark patterns and no nagging.</li>
+      </ul>
+      <p>The <a href="/manifesto/">manifesto</a> explains each one.</p>
 
       <h2>How do I get in touch?</h2>
-      <p>The <a href="/contact/">contact page</a> lists every way to reach the studio, including GitHub issues for each open-source app. Writing a story? The <a href="/press/">press kit</a> has the facts, bios and logos.</p>
+      <p>A public email address is coming soon. Until then, the <a href="/contact/">contact page</a> lists where to go for each product. Writing a story? The <a href="/press/">press kit</a> has the facts and logos.</p>
     </div>
   </div>
 
@@ -98,10 +90,3 @@ const schema = graph(
     <Faq items={faqs} heading="Quick answers about the studio" />
   </div>
 </Base>
-
-<style>
-  .profiles { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); list-style: none; padding: 0; }
-  .profiles li { margin: 0; }
-  .profiles a { display: inline-block; padding: .4em .9em; border: 1px solid var(--line); border-radius: var(--r-pill); text-decoration: none; color: var(--ink); }
-  .profiles a:hover { border-color: var(--ink); }
-</style>

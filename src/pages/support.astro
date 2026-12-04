@@ -5,7 +5,7 @@ import Faq from '@/components/Faq.astro';
 import Newsletter from '@/components/studio/Newsletter.astro';
 import { page } from '@/data/pages';
 import { site } from '@/data/site';
-import { github } from '@/components/studio/content';
+import { productSites } from '@/components/studio/content';
 import { graph, webPage, breadcrumbs, faqPage } from '@/lib/schema';
 import type { QA } from '@/data/products';
 
@@ -18,7 +18,7 @@ const faqs: QA[] = [
   { q: 'Is donating required?', a: 'No. The apps work the same whether or not you donate. A coffee is a thank-you, not a fee.' },
   { q: 'Where does the money go?', a: 'Toward building and running the apps, and the time it takes to keep improving them.' },
   { q: 'How often will the newsletter arrive?', a: 'Rarely. Only when something launches or changes enough to be worth your time.' },
-  { q: 'Can I contribute code?', a: 'Yes. Cycler, LMusic and the Yuyu Android app are on GitHub. Issues and pull requests are welcome.' },
+  { q: 'How do I report a bug?', a: 'A public email address is coming soon. Until then, start at the product’s own website: cycler.kunj.company, lmusic.kunj.company or yuyu.idliapps.com.' },
 ];
 
 const schema = graph(
@@ -52,12 +52,8 @@ const schema = graph(
       <h2 id="ways-h">What are other ways to help?</h2>
       <ul class="ways">
         <li class="card">
-          <h3>Star a repo on GitHub</h3>
-          <p>Stars help other people find the apps. <a href={github.org}>Kunj Company on GitHub</a>.</p>
-        </li>
-        <li class="card">
           <h3>Report a bug</h3>
-          <p>Found something broken? Open an issue for {github.issues.map((r, i) => <>{i > 0 && (i === github.issues.length - 1 ? ' or ' : ', ')}<a href={r.href}>{r.name}</a></>)}.</p>
+          <p>Found something broken? Tell us through the product’s website: {productSites.map((r, i) => <>{i > 0 && (i === productSites.length - 1 ? ' or ' : ', ')}<a href={r.href} rel="noopener">{r.name}</a></>)}. A studio email address is coming soon.</p>
         </li>
         <li class="card">
           <h3>Tell a friend</h3>

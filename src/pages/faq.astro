@@ -9,7 +9,7 @@ import { graph, webPage, breadcrumbs, faqPage } from '@/lib/schema';
 const m = page('/faq/');
 const trail = [{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq/' }];
 const answer =
-  'Kunj Company is a one-person indie product studio in Kochi, India, run by Abhiram N J. Its apps have no ads, sell no data and keep your data on your device by default. Below are short, plain answers about the studio, the apps, privacy, and how to support or reach the studio.';
+  'Kunj Company is a product studio from Kerala. Its apps have no ads, sell no data and keep your data on your device by default. Below are short, plain answers about the studio, the apps, privacy, and how to support or reach the studio.';
 const schema = graph(
   webPage({ path: m.path, title: m.title, description: m.description, updated: m.updated }),
   breadcrumbs(trail),
@@ -29,7 +29,7 @@ const schema = graph(
     <section class="more" aria-labelledby="more-h">
       <h2 id="more-h">Didn’t find your answer?</h2>
       <p>
-        Read <a href="/about/">about the studio and its founder</a>, the <a href="/manifesto/">rules every app follows</a>,
+        Read <a href="/about/">about the studio</a>, the <a href="/manifesto/">rules every app follows</a>,
         or <a href="/products/">every product in one place</a>. For anything else, see <a href="/contact/">how to contact Kunj Company</a>.
       </p>
     </section>

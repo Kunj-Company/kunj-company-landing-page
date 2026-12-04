@@ -8,7 +8,7 @@ import { graph, webPage, breadcrumbs } from '@/lib/schema';
 const m = page('/terms/');
 const trail = [{ name: 'Home', path: '/' }, { name: 'Terms', path: '/terms/' }];
 const answer =
-  'These terms cover your use of the kunj.company website. You may read, share and link to it freely. The apps have their own terms and licences. The site is provided as is, and these terms are governed by the laws of India, with the courts of Kerala having jurisdiction.';
+  'These terms cover your use of the kunj.company website. You may read, share and link to it freely. The apps have their own terms. The site is provided as is, and these terms are governed by the laws of India, with the courts of Kerala having jurisdiction.';
 const schema = graph(
   webPage({ path: m.path, title: m.title, description: m.description, updated: m.updated }),
   breadcrumbs(trail),
@@ -19,23 +19,23 @@ const schema = graph(
 
   <div class="narrow prose legal">
     <h2>Who are we?</h2>
-    <p>{site.name} is an independent studio run by {site.founder.name} in {site.location.locality}, {site.location.region}, {site.location.country}. It is not a registered company. In these terms, “we” and “us” mean {site.name}, and “the site” means kunj.company.</p>
+    <p>{site.name} is an independent product studio from {site.location.region}. In these terms, “we” and “us” mean {site.name}, and “the site” means kunj.company.</p>
 
     <h2>Using the site</h2>
     <p>You’re welcome to read, share and link to any page on this site. Please don’t try to disrupt the site, access it in ways that put unreasonable load on it, or use it for anything unlawful.</p>
 
     <h2>Products and their own terms</h2>
-    <p>This site describes Kunj Company products and links to where you can get them. Each product is governed by its own terms, privacy policy and, for open-source apps, its software licence (for example, Cycler and LMusic are released under the MIT licence). If a product’s own terms conflict with these, the product’s terms apply to that product.</p>
+    <p>This site describes Kunj Company products and links to where you can get them. Each product is governed by its own terms and privacy policy, published on that product’s website. If a product’s own terms conflict with these, the product’s terms apply to that product.</p>
     <p>Product descriptions here are written carefully and kept up to date, but features, platforms and availability can change. The product’s own website is the most current source.</p>
 
     <h2>Links to other sites</h2>
-    <p>The site links to other websites, such as GitHub, Buy Me a Coffee, product websites and Yuyu’s web platform hosted on IdliStack. We don’t control those sites and aren’t responsible for their content or practices.</p>
+    <p>The site links to other websites, such as Buy Me a Coffee, product websites and Yuyu’s web platform hosted on IdliStack. We don’t control those sites and aren’t responsible for their content or practices.</p>
 
     <h2>Donations</h2>
     <p>Donations through Buy Me a Coffee are voluntary gifts to support the studio. They don’t buy a product, a service, priority support or any other entitlement, and they are handled under Buy Me a Coffee’s own terms.</p>
 
     <h2>Content, names and logos</h2>
-    <p>The text, design and graphics on this site belong to {site.name} unless stated otherwise. You may quote the site and use the material in the <a href="/press/">press kit</a> in coverage of Kunj Company. “Kunj Company” and the product names are used to identify our work; please don’t use them in a way that suggests we endorse you or your product. Source code for open-source apps is covered by its own licence, not by this section.</p>
+    <p>The text, design and graphics on this site belong to {site.name} unless stated otherwise. You may quote the site and use the material in the <a href="/press/">press kit</a> in coverage of Kunj Company. “Kunj Company” and the product names are used to identify our work; please don’t use them in a way that suggests we endorse you or your product.</p>
 
     <h2>No warranty</h2>
     <p>The site is provided “as is”. We do our best to keep it accurate and available, but we don’t promise that it will always be error-free or online.</p>

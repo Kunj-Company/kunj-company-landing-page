@@ -11,28 +11,17 @@ export const site = {
   tagline: 'Products for a calmer life',
   /** The one-sentence description used everywhere (meta, schema, llms.txt, press). */
   description:
-    'Kunj Company is a one-person indie product studio in Kochi, India, making small, privacy-first and inexpensive apps for a calmer life: no ads, no accounts, local-first, and mostly open source.',
-  /** What the name means, in the founder's words. */
+    'Kunj Company is a product studio from Kerala that makes small, calm and inexpensive apps for a calmer life: no ads, no tracking and no account needed.',
+  /** What the name means. */
   meaning: 'Kunj means small: small products that make your life easier and calmer.',
   foundingYear: 2024,
   foundingDate: '2024',
-  location: { locality: 'Kochi', region: 'Kerala', country: 'India', countryCode: 'IN' },
-  legal: 'Kunj Company is an independent studio, not a registered company. Products are made by Abhiram N J and published by Kunj Company.',
-  founder: {
-    name: 'Abhiram N J',
-    alias: 'Twilight Abhi',
-    role: 'Founder, designer and developer',
-    url: 'https://abhiramnj.com',
-    sameAs: [
-      'https://abhiramnj.com',
-      'https://github.com/twilighty-abhi',
-      'https://x.com/TwilightyAbhi',
-      'https://www.linkedin.com/in/abhiram-n-j',
-    ],
-  },
+  /** Shown as "from Kerala". Country code is only used in structured data. */
+  location: { region: 'Kerala', countryCode: 'IN' },
+  legal: 'Kunj Company is an independent product studio from Kerala.',
   /** Studio accounts. Fill in when they exist; empty ones are hidden. */
   social: {
-    github: 'https://github.com/Kunj-Company',
+    github: '',
     instagram: '',
     x: '',
   },
@@ -55,7 +44,6 @@ export const abs = (path: string) => new URL(path, site.url).href;
 /** Stable JSON-LD identifiers, shared with the product subdomain sites. */
 export const ids = {
   org: `${site.url}/#organization`,
-  founder: `${site.url}/#founder`,
   website: `${site.url}/#website`,
 } as const;
 

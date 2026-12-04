@@ -44,6 +44,33 @@ for (const f of files) {
   if (r.endsWith('/index.html')) known.add(r.slice(0, -'index.html'.length));
 }
 
+// Founder-agreed content rules, checked in every served text file:
+// - the studio never names who is behind it, and never calls itself a one-person team;
+// - no GitHub links or mentions anywhere;
+// - "open source" (and licences, source code) only on the Cycler and LMusic product pages and their sub-pages;
+// - location is "Kerala": no city.
+const OPEN_OK = /^products\/(cycler|lmusic)\//;
+for (const f of files.filter((x) => /\.(html|txt|xml|md|json|webmanifest)$/.test(x))) {
+  const r = rel(f);
+  if (/^[0-9a-f]{32}\.txt$/.test(r)) continue;
+  // The Buy Me a Coffee page URL carries the account's username; it is the one allowed exception.
+  const text = fs.readFileSync(f, 'utf8').replaceAll('buymeacoffee.com/abhiramnj', 'buymeacoffee.com/<account>');
+  const near = (m) => text.slice(Math.max(0, m.index - 50), m.index + 50).replace(/\s+/g, ' ');
+  for (const [re, why] of [
+    [/abhiram|twilight\s?abhi|twilighty/i, 'names the founder'],
+    [/one[- ]person|solo (studio|founder|developer)|one-man|a team of one/i, 'describes the team size'],
+    [/github/i, 'mentions GitHub'],
+    [/kochi/i, 'names a city (say "Kerala")'],
+  ]) {
+    const m = text.match(re);
+    if (m) add(r, `${why}: "…${near(m)}…"`);
+  }
+  if (!OPEN_OK.test(r) && !/^llms(-full)?\.txt$/.test(r)) {
+    const m = text.match(/open[- ]source|source code|\bMIT\b|\bAGPL\b|licen[cs]e(?!d? to)/i);
+    if (m) add(r, `mentions open source/licensing outside the Cycler and LMusic pages: "…${near(m)}…"`);
+  }
+}
+
 const pages = files.filter((f) => f.endsWith('.html'));
 const titles = new Map();
 const descriptions = new Map();

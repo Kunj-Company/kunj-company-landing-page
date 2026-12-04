@@ -114,7 +114,7 @@ export const comparisons: Comparison[] = [
       { label: 'Strava Support: Strava subscription features', url: 'https://support.strava.com/en-us/articles/15402044-strava-subscription-features' },
       { label: 'Strava: Privacy Policy', url: 'https://www.strava.com/legal/privacy' },
       { label: 'Strava: Subscribe page', url: 'https://www.strava.com/subscribe' },
-      { label: 'Cycler source code and README', url: 'https://github.com/Kunj-Company/cycler' },
+      { label: 'Cycler website', url: 'https://cycler.kunj.company' },
       { label: 'Cycler website', url: 'https://cycler.kunj.company' },
     ],
     checked: '2026-12-04',
@@ -143,7 +143,7 @@ export const comparisons: Comparison[] = [
       { label: 'Turn-by-turn', values: ['Turn cues and off-route vibration on routes', 'Not described', 'Not described', 'Offline and online turn-by-turn'] },
       { label: 'Bluetooth sensors', values: ['Not listed (reads heart rate from Health Connect)', 'Heart rate, speed, cadence and power meters', 'Requests Bluetooth permissions', 'Not covered here'] },
       { label: 'Export', values: ['FIT, TCX, GPX', 'KMZ, KML, GPX', 'Not covered here', 'Not covered here'] },
-      { label: 'Get it from', values: ['GitHub releases; Google Play closed test', 'F-Droid and Google Play', 'F-Droid and Google Play', 'Google Play and osmand.net'] },
+      { label: 'Get it from', values: ['Direct download (APK); Google Play closed test', 'F-Droid and Google Play', 'F-Droid and Google Play', 'Google Play and osmand.net'] },
     ],
     tableNote:
       '“Not described” means the app’s own listing or README does not mention the feature; it may still exist. Facts were taken from each project’s F-Droid listing, repository or website (sources below).',
@@ -151,13 +151,13 @@ export const comparisons: Comparison[] = [
       {
         heading: 'Cycler',
         paragraphs: [
-          'Cycler is the newest of the four and the one built around riding a bike: it records with the screen off, plans A-to-B routes and round-trip loops, and gives turn cues with a vibration when you leave the route. Rides stay on the phone with no account. It does talk to free map, weather and routing services, and it sends anonymous weekly usage stats by default (you can turn them off). It is still a pre-release on GitHub.',
+          'Cycler is the newest of the four and the one built around riding a bike: it records with the screen off, plans A-to-B routes and round-trip loops, and gives turn cues with a vibration when you leave the route. Rides stay on the phone with no account. It does talk to free map, weather and routing services, and it sends anonymous weekly usage stats by default (you can turn them off). It is still a pre-release.',
         ],
       },
       {
         heading: 'OpenTracks',
         paragraphs: [
-          'OpenTracks is the strictest option for privacy: its F-Droid listing says it has no internet access. It works as a bike computer with voice announcements, Bluetooth sensors and detailed statistics, and exports KMZ, KML and GPX. It does not plan or navigate routes, and it has no built-in map; you add one with the separate OSMDashboard app. The project has moved from GitHub to Codeberg.',
+          'OpenTracks is the strictest option for privacy: its F-Droid listing says it has no internet access. It works as a bike computer with voice announcements, Bluetooth sensors and detailed statistics, and exports KMZ, KML and GPX. It does not plan or navigate routes, and it has no built-in map; you add one with the separate OSMDashboard app. The project now lives on Codeberg.',
         ],
       },
       {
@@ -191,16 +191,14 @@ export const comparisons: Comparison[] = [
       { q: 'Which private cycling app has turn-by-turn directions?', a: 'Cycler gives turn cues on planned routes and loops, and OsmAnd has full offline and online turn-by-turn navigation. OpenTracks and FitoTrack do not describe navigation features.' },
       { q: 'Do any of these apps need an account?', a: 'None of them needs an account to record a ride. OsmAnd offers an optional cloud account for backup.' },
       { q: 'Are these apps open source?', a: 'Yes. Cycler is MIT, OpenTracks is Apache 2.0, FitoTrack is GPLv3, and OsmAnd’s code is GPLv3 with some artwork under other licences.' },
-      { q: 'Is Cycler on F-Droid?', a: 'Not yet. Cycler is available as an APK from GitHub releases, with a closed test on Google Play.' },
+      { q: 'Is Cycler on F-Droid?', a: 'Not yet. Cycler is available as a direct APK download from cycler.kunj.company, with a closed test on Google Play.' },
     ],
     sources: [
       { label: 'OpenTracks on F-Droid', url: 'https://f-droid.org/en/packages/de.dennisguse.opentracks/' },
-      { label: 'OpenTracks repository (archived on GitHub, moved to Codeberg)', url: 'https://github.com/OpenTracksApp/OpenTracks' },
       { label: 'FitoTrack on F-Droid', url: 'https://f-droid.org/en/packages/de.tadris.fitness/' },
       { label: 'FitoTrack repository on Codeberg', url: 'https://codeberg.org/jannis/FitoTrack' },
       { label: 'OsmAnd: purchases on Android', url: 'https://osmand.net/docs/user/purchases/android' },
-      { label: 'OsmAnd licence file', url: 'https://github.com/osmandapp/OsmAnd/blob/master/LICENSE' },
-      { label: 'Cycler source code and README', url: 'https://github.com/Kunj-Company/cycler' },
+      { label: 'Cycler website', url: 'https://cycler.kunj.company' },
     ],
     checked: '2026-12-04',
     keywords: ['best private cycling app Android', 'open source bike tracker', 'cycling app without account', 'OpenTracks vs FitoTrack vs OsmAnd'],
@@ -264,7 +262,7 @@ export const comparisons: Comparison[] = [
     ],
     sources: [
       { label: 'Musicolet official website (Krosbits)', url: 'https://krosbits.in/musicolet/' },
-      { label: 'LMusic source code and README', url: 'https://github.com/Kunj-Company/LMusic-player' },
+      { label: 'LMusic website', url: 'https://lmusic.kunj.company' },
     ],
     checked: '2026-12-04',
     keywords: ['open source Musicolet alternative', 'offline music player no ads', 'LMusic vs Musicolet', 'music player for Wear OS offline'],
@@ -292,7 +290,6 @@ export const comparisons: Comparison[] = [
       { label: 'Hackathon judging', values: ['Teams, submissions and rubric judging', 'Not listed among its features'] },
       { label: 'Marketing tools', values: ['Not a focus', 'Email campaigns, reminders, social ad tools, promo codes'] },
       { label: 'Mobile apps', values: ['Android and iOS apps', 'Organizer app'] },
-      { label: 'Open source', values: ['No (public code, no licence yet)', 'No'] },
     ],
     tableNote: 'Eventbrite facts come from its organizer pricing page (see sources). No fee amounts are listed on this site.',
     choices: [
@@ -321,12 +318,10 @@ export const comparisons: Comparison[] = [
       { q: 'Is Eventbrite free for free events?', a: 'Yes. Eventbrite’s pricing page says you can publish unlimited free events at no cost, with no platform fees on free tickets. Fees apply to paid tickets.' },
       { q: 'Can Yuyu sell tickets?', a: 'No. Yuyu is built only for free events, so there are no payments and no fees.' },
       { q: 'Which one issues attendee certificates?', a: 'Yuyu has certificates built in. Eventbrite’s pricing and features page does not list certificates.' },
-      { q: 'Is Yuyu an open-source Eventbrite alternative?', a: 'It is a free alternative for free events, but it is not open source: the code is public on GitHub without a licence.' },
-      { q: 'Can I host Yuyu myself?', a: 'Yuyu is built to be self-hosted with a Docker image or Helm chart. Because it has no licence yet, check with its maker before running your own copy.' },
+      { q: 'Can I host Yuyu myself?', a: 'Yuyu is built to be self-hosted with a Docker image or Helm chart. Check with Kunj Company before running your own copy.' },
     ],
     sources: [
       { label: 'Eventbrite: Organizer pricing', url: 'https://www.eventbrite.com/organizer/pricing/' },
-      { label: 'Yuyu web platform source and README', url: 'https://github.com/twilighty-abhi/yuyu' },
       { label: 'Yuyu public instance', url: 'https://yuyu.idliapps.com' },
     ],
     checked: '2026-12-04',

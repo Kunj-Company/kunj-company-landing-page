@@ -8,7 +8,7 @@ tags: [calm, design]
 products: [cycler, lmusic, dotweek]
 ---
 
-The tagline on this site is "Products for a calmer life". It's easy to write a line like that and harder to mean it. So here is what I actually mean, in practice, when I call an app calm.
+The tagline on this site is "Products for a calmer life". It's easy to write a line like that and harder to mean it. So here is what we actually mean, in practice, when we call an app calm.
 
 ## Does it do its job, then get out of the way?
 
@@ -16,7 +16,7 @@ A calm app is a tool, not a destination. You pick it up for a reason, it does th
 
 [Cycler](/products/cycler/) records your ride with the screen off. You start it, lock the phone and ride. You don't need to look at it again until you stop. Turn-by-turn directions are there on planned routes so you can keep your eyes on the road.
 
-Most apps measure success by how long you stay in them. I'd rather measure it by how little you need to.
+Most apps measure success by how long you stay in them. We'd rather measure it by how little you need to.
 
 ## Does it compete for your attention?
 
@@ -26,19 +26,19 @@ The quieter version of this is the feed: an endless list designed so there is al
 
 ## Does it ask only for what it needs?
 
-A cycling app needs your location while you ride. A music player needs to see your music. That's about it. Neither needs your name, your email or your contacts, so they don't ask. (I wrote more about this in [why our apps don't need an account](/journal/why-our-apps-dont-need-an-account/).)
+A cycling app needs your location while you ride. A music player needs to see your music. That's about it. Neither needs your name, your email or your contacts, so they don't ask. (We wrote more about this in [why our apps don't need an account](/journal/why-our-apps-dont-need-an-account/).)
 
-Asking for less is calm for you, and honestly calm for me too. Data I don't hold is data I can't lose.
+Asking for less is calm for you, and honestly calm for us too. Data we don't hold is data we can't lose.
 
 ## Does it help you rest, not just work?
 
 [LMusic](/products/lmusic/) has a part called Spaces: on-device lofi, a focus timer, ambient sounds and a sleep timer. It's there for the moments when you want sound without choosing a song. Put it on, put the phone down.
 
-[Dotweek](/products/dotweek/), the planner I'm working on, has calm built into its method. Each night you pick three tasks for tomorrow, not thirty. On Sunday you look back at the week honestly. It's built on the idea that a short list is one you finish.
+[Dotweek](/products/dotweek/), the planner we're working on, has calm built into its method. Each night you pick three tasks for tomorrow, not thirty. On Sunday you look back at the week honestly. It's built on the idea that a short list is one you finish.
 
 ## Does it cost what it should?
 
-Money is a source of stress too. Subscriptions pile up quietly. Each Kunj Company product sets its own price, and the aim is always the same: inexpensive compared to what the industry asks, without burning a hole in your pocket. Several apps are open source, so the code itself costs nothing to read or build.
+Money is a source of stress too. Subscriptions pile up quietly. Each Kunj Company product sets its own price, and the aim is always the same: inexpensive compared to what the industry asks, without burning a hole in your pocket.
 
 ## Does it talk to you plainly?
 
@@ -48,6 +48,6 @@ Calm is also a tone. Plain words. Short sentences. No hype, no countdown timers,
 
 Calm doesn't mean bare. Cycler plans loops, exports to standard formats and makes 3D flyover videos of your rides. LMusic has a parametric equalizer and a tag editor. Calm software can be deep. It just doesn't shout about it, and it doesn't hold your attention hostage.
 
-Calm also doesn't mean perfect. These are small apps made by one person, and they have bugs. When you find one, the [contact page](/contact/) says how to report it.
+Calm also doesn't mean perfect. These are small apps, and they have bugs. When you find one, the [contact page](/contact/) says how to report it.
 
-That's the standard I hold the apps to. The [manifesto](/manifesto/) has the full list of rules. If an app ever falls short of it, I'd like to hear about it.
+That's the standard we hold the apps to. The [manifesto](/manifesto/) has the full list of rules. If an app ever falls short of it, we'd like to hear about it.

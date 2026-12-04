@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${e.data.published.toUTCString()}</pubDate>
-      <dc:creator>${esc(site.founder.name)}</dc:creator>
+      <dc:creator>${esc(site.name)}</dc:creator>
 ${e.data.tags.map((t) => `      <category>${esc(t)}</category>`).join('\n')}
       <description>${esc(e.data.description)}</description>
     </item>`.replace(/\n\n/g, '\n');

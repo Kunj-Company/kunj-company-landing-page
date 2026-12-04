@@ -38,7 +38,7 @@ const schema = graph(
       <h1>{d.title}</h1>
       {d.answer && <p class="answer lead">{d.answer}</p>}
       <p class="post__meta">
-        By <a href="/about/#founder" rel="author">{site.founder.name}</a>
+        By <a href="/about/" rel="author">{site.name}</a>
         <span aria-hidden="true"> · </span>
         Published <time datetime={published}>{fmtDate(d.published)}</time>
         <span aria-hidden="true"> · </span>

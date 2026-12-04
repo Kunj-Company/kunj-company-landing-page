@@ -36,9 +36,9 @@ export const GET: APIRoute = async () => {
     `# ${site.name}: complete reference`,
     `> ${site.description}`,
     [
-      `${site.meaning} Founded in ${site.foundingYear} in ${site.location.locality}, ${site.location.region}, ${site.location.country} by ${site.founder.name} (${site.founder.alias}). ${site.legal}`,
-      `Principles: no ads, no tracking, no account needed, local-first, mostly open source and inexpensive. The studio is supported by donations via ${site.donate.label}: ${site.donate.url}`,
-      `Website: ${site.url}/ · Founder: ${site.founder.url}${site.social.github ? ` · GitHub: ${site.social.github}` : ''}`,
+      `${site.meaning} Founded in ${site.foundingYear} in ${site.location.region}. ${site.legal}`,
+      `Principles: no ads, no tracking, no account needed, local-first and inexpensive. The studio is supported by donations via ${site.donate.label}: ${site.donate.url}`,
+      `Website: ${site.url}/`,
     ].join('\n\n'),
     '# Products',
     ...products.map(productMd),

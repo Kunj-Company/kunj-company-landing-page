@@ -36,7 +36,7 @@ const fontFaces = `
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
-    <meta name="author" content={site.founder.name} />
+    <meta name="author" content={site.name} />
     <meta name="publisher" content={site.name} />
     {site.verification.google && <meta name="google-site-verification" content={site.verification.google} />}
     {site.verification.bing && <meta name="msvalidate.01" content={site.verification.bing} />}
@@ -71,8 +71,21 @@ const fontFaces = `
     <link rel="preload" href={text} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontFaces}></style>
     {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
+    <script is:inline>
+      // "Be calm" intro: once per visit, never for reduced motion, never without JS. Content stays underneath for crawlers.
+      try {
+        if (!sessionStorage.getItem('kc-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('intro');
+          sessionStorage.setItem('kc-intro', '1');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
+    <div class="intro-screen" aria-hidden="true">
+      <p class="intro-screen__jp" lang="ja">落ち着いて</p>
+      <p class="intro-screen__en">be calm</p>
+    </div>
     <a class="skip" href="#main">Skip to content</a>
     <Header path={path} />
     <main id="main">

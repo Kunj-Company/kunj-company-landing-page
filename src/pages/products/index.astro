@@ -24,7 +24,6 @@ const rows = products.map((p) => ({
     p.category,
     p.shortPlatforms ?? p.platforms.join(', '),
     statusLabel[p.status],
-    p.openSource ? `Yes (${p.licence})` : 'No',
     p.account ?? '',
     p.dataLives ?? '',
   ],
@@ -34,7 +33,6 @@ const faqs = [
   { q: 'Which Kunj Company apps are available now?', a: 'Cycler, a private cycling app for Android; LMusic, an offline-first music player for Android and Wear OS; and Yuyu, a free platform for community events on the web, Android and iOS.' },
   { q: 'Are Kunj Company apps on iPhone?', a: 'Cycler and LMusic are Android-only for now (LMusic also runs on Wear OS). Yuyu works in any browser and has Android and iOS apps. Dotweek’s web app will also work on iPhone from the home screen.' },
   { q: 'Are the apps free?', a: 'Cycler, LMusic and Yuyu are free. Pricing for Dotweek, finCrow and Quizzed will be announced when each one launches.' },
-  { q: 'Are they open source?', a: 'Cycler and LMusic are open source under the MIT licence, and each product page links to its code. Yuyu’s code is public but has no licence yet, so it is not open source. The upcoming apps are not open source at present.' },
   { q: 'Do I need an account?', a: 'Not for Cycler, LMusic or finCrow. Yuyu guests and Quizzed players do not need one either. Dotweek is the exception: it syncs between devices, so it uses an account.' },
   { q: 'What is coming next, and when?', a: 'Dotweek, finCrow and Quizzed. No launch dates have been announced.' },
   { q: 'How do I hear about launches?', a: 'Join the newsletter on the support page, or follow the Kunj Company journal for release notes.' },
@@ -78,7 +76,7 @@ const schema = graph(
       </div>
       <CompareTable
         caption="All Kunj Company products compared"
-        columns={['Product', 'Category', 'Platforms', 'Status', 'Open source', 'Account needed', 'Where data lives']}
+        columns={['Product', 'Category', 'Platforms', 'Status', 'Account needed', 'Where data lives']}
         rows={rows}
       />
     </section>

@@ -28,16 +28,14 @@ const trail = [
 
 const facts = [
   { label: 'Made by', value: p.madeBy ?? '' },
-  { label: 'Published by', value: p.publishedBy ?? '' },
   { label: 'Status', value: statusLabel[p.status] + (p.version ? ` · version ${p.version}` : upcoming ? ' · no public date yet' : '') },
   { label: 'Platforms', value: p.platforms.join(', ') },
   { label: 'Category', value: p.category },
   { label: 'Cost', value: p.cost },
-  { label: 'Open source', value: p.openSource ? `Yes, ${p.licence} licence` : p.source?.note ? `No. ${p.source.note}.` : 'No' },
+  { label: 'Open source', value: p.openSource ? `Yes, ${p.licence} licence` : '' },
   { label: 'Account needed', value: p.account ?? '' },
   { label: 'Where your data lives', value: p.dataLives ?? '' },
   { label: 'Website', value: p.website?.label ?? (upcoming ? 'Not public yet' : ''), href: p.website?.href },
-  { label: 'Source code', value: p.source?.label ?? (upcoming ? 'Not public' : ''), href: p.source?.href },
 ];
 
 const related = comparisons.filter((c) => c.product === p.slug);
@@ -98,7 +96,7 @@ const schema = graph(
     </Block>
 
     {p.credits && p.credits.length > 0 && (
-      <Block id="credits" kicker="Credits" heading="Who makes it">
+      <Block id="credits" kicker="Credits" heading="Credits">
         <ul class="credits">
           {p.credits.map((c) => <li>{c}</li>)}
         </ul>

@@ -1,11 +1,10 @@
 import { site, abs, ids, sameAsOrg } from '@/data/site';
 import type { Product, QA } from '@/data/products';
 
-/** JSON-LD builders. Every page emits one @graph; org, founder and website are always included so references resolve. */
+/** JSON-LD builders. Every page emits one @graph; org and website are always included so references resolve. */
 
 /** Inline references: Google may not resolve @id across nodes, so name/url/logo travel with them. */
 const orgRef = () => ({ '@type': 'Organization', '@id': ids.org, name: site.name, url: `${site.url}/`, logo: abs('/icon-512.png') });
-const founderRef = () => ({ '@type': 'Person', '@id': ids.founder, name: site.founder.name, url: site.founder.url });
 
 export const organization = () => ({
   '@type': 'Organization',
@@ -18,27 +17,14 @@ export const organization = () => ({
   logo: { '@type': 'ImageObject', '@id': `${site.url}/#logo`, url: abs('/icon-512.png'), width: 512, height: 512, caption: site.name },
   image: { '@id': `${site.url}/#logo` },
   foundingDate: site.foundingDate,
-  founder: { '@id': ids.founder },
   location: {
     '@type': 'Place',
-    address: { '@type': 'PostalAddress', addressLocality: site.location.locality, addressRegion: site.location.region, addressCountry: site.location.countryCode },
+    address: { '@type': 'PostalAddress', addressRegion: site.location.region, addressCountry: site.location.countryCode },
   },
   areaServed: 'Worldwide',
-  knowsAbout: ['Privacy-first software', 'Calm technology', 'Android apps', 'Local-first software', 'Open-source software'],
+  knowsAbout: ['Privacy-first software', 'Calm technology', 'Android apps', 'Local-first software'],
   ...(site.email ? { email: site.email } : {}),
   ...(sameAsOrg.length ? { sameAs: sameAsOrg } : {}),
-});
-
-export const founder = () => ({
-  '@type': 'Person',
-  '@id': ids.founder,
-  name: site.founder.name,
-  alternateName: site.founder.alias,
-  jobTitle: site.founder.role,
-  url: site.founder.url,
-  sameAs: site.founder.sameAs,
-  worksFor: { '@id': ids.org },
-  homeLocation: { '@type': 'Place', name: `${site.location.locality}, ${site.location.region}, ${site.location.country}` },
 });
 
 export const website = () => ({
@@ -70,7 +56,7 @@ export const app = (p: Product) => ({
   featureList: p.features,
   ...(p.status === 'upcoming' ? { creativeWorkStatus: 'In development' } : {}),
   ...(p.shots.length ? { screenshot: p.shots.map((s) => abs(s.src)) } : {}),
-  author: founderRef(),
+  author: orgRef(),
   publisher: orgRef(),
   ...(p.site || p.links.length ? { sameAs: [p.site, ...p.links.map((l) => l.href)].filter((x, i, a) => x && a.indexOf(x) === i) } : {}),
 });
@@ -109,7 +95,7 @@ export const article = (o: { path: string; title: string; description: string; p
   datePublished: o.published,
   dateModified: o.updated,
   inLanguage: 'en',
-  author: founderRef(),
+  author: orgRef(),
   publisher: orgRef(),
   mainEntityOfPage: { '@id': `${abs(o.path)}#webpage` },
 });
@@ -121,7 +107,7 @@ export const itemList = (name: string, items: { name: string; path: string }[]) 
 });
 
 export const graph = (...nodes: object[]) => {
-  const all = [...nodes, organization(), founder(), website()] as { '@id'?: string }[];
+  const all = [...nodes, organization(), website()] as { '@id'?: string }[];
   const seen = new Set<string>();
   return {
     '@context': 'https://schema.org',
